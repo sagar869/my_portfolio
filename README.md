@@ -1,20 +1,39 @@
-<<<<<<< HEAD
-# React + Vite
+# PORTFOLIO OS 1.0 // Sagar Singh
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Welcome to the source code of my high-performance, dark-mode terminal OS portfolio. Built natively with React, Vite, and Tailwind CSS.
 
-Currently, two official plugins are available:
+## 🚀 Rapid Local Setup
+Follow these steps to clone, setup, and run this portfolio locally on any machine.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+### Prerequisites
+Before you begin, ensure you have **Node.js** installed (v16 or higher is recommended).
+* [Download Node.js](https://nodejs.org/)
 
-## React Compiler
+### 1. Clone the Repository
+Open your terminal and clone the source code from GitHub:
+```bash
+git clone https://github.com/sagar869/my_portfolio.git
+cd my_portfolio
+```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### 2. Install Dependencies
+Install all required packages including React, Tailwind CSS, Framer Motion, and Lucide React.
+```bash
+npm install
+```
 
-## Expanding the ESLint configuration
+### 3. Boot Local Development Server
+Launch the Vite hot-reloading environment.
+```bash
+npm run dev
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
-=======
-# my_portfolio
->>>>>>> f9bd59fdddbbee1c320870f3fb9d4c3e78928375
+Your terminal will provide a local network address (usually `http://localhost:5173`). Ctrl+Click or copy that link into your browser to view the live portfolio!
+
+---
+
+## 🛠️ Technology Stack
+* **Framework:** React + Vite
+* **Styling:** Tailwind CSS
+* **Animations:** Framer Motion
+* **Icons:** Lucide React
