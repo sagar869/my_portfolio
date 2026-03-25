@@ -10,7 +10,7 @@ const PROJECTS = [
     status: "In Progress",
     image: "https://images.unsplash.com/photo-1526778548025-fa2f459cd5ce?auto=format&fit=crop&q=80&w=1600",
     techStack: ["Flutter", "Dart", "Flutter Map (Custom raster and vector tiles)", "Hive", "REST APIs", "WorkManager", "Geofencing", "Location Tracking", "Provider", "Notifications"],
-    details: "A sophisticated location awareness platform that tracks users or fleet operations in real-time. Key features include highly accurate geofencing, battery-efficient background tracking, offline synchronization capabilities, and robust spatial calculations.",
+    details: "A sophisticated location awareness platform tracing fleet operations. Engineered entirely in Flutter and Dart, it heavily utilizes Hive NoSQL for offline caching and relies on advanced WorkManager native plugins to continually push REST API telemetry to the server natively in the background without violating OS battery protections.",
     challenges: "Handling relentless battery drain and OS-forced background process termination without losing critical geolocation tracking data over long distances.",
     solutions: "Engineered a custom WorkManager implementation that periodically synced Hive/SQLite location buffers with the backend, leveraging fused location providers to drastically cut GPS battery usage while maintaining hyper-accurate Background processing."
   },
@@ -20,6 +20,7 @@ const PROJECTS = [
     tag: "HEALTH TECH",
     image: "https://images.unsplash.com/photo-1584982751601-97dcc096659c?auto=format&fit=crop&q=80&w=1600",
     techStack: ["Flutter Web", "Flutter Mobile", "Agora RTC", "Provider", "REST APIs", "Notifications", "Background Services", "Firebase", "PayPal", "Razorpay"],
+    details: "A comprehensive healthcare teleconsultation ecosystem engineered across Flutter Web and Mobile platforms. I architected seamless real-time video infrastructures by deeply integrating the Agora RTC engine, handling secure encrypted data transmissions through Firebase. Cross-platform payments were rigidly built combining Razorpay and PayPal pipelines managed efficiently via global Provider-based state logic.",
     challenges: "Synchronizing real-time video feeds with sensitive patient data overlays while maintaining strict health-tech security standards.",
     solutions: "Integrated Agora RTC securely with a custom backend middleware layer, guaranteeing encrypted token exchanges and stabilizing WebRTC connections even on highly saturated low-bandwidth networks."
   },
@@ -29,6 +30,7 @@ const PROJECTS = [
     tag: "HEALTH TECH",
     image: "https://images.unsplash.com/photo-1530497610245-94d3c16cda28?auto=format&fit=crop&q=80&w=1600",
     techStack: ["Flutter Web", "Flutter Mobile", "BLoC", "Firebase", "Provider", "REST APIs", "Notifications", "Background Services", "PayPal", "Razorpay", "Agora RTC"],
+    details: "The primary consumer-facing application of the MDM medical suite. It leverages an incredibly rigorous BLoC state architecture executing safe, asynchronous REST API payment verifications. Real-time Firebase Cloud Functions and native background layers were stitched beautifully to manage instant global appointment locks alongside secure Agora-driven push notifications.",
     challenges: "Managing complex asynchronous payment states via Razorpay/PayPal and preventing overlapping appointment booking instances.",
     solutions: "Developed a highly robust BLoC state architecture combined with remote Cloud Functions to mathematically lock appointment slots instantly during checkout, entirely eliminating double-bookings."
   },
@@ -38,6 +40,7 @@ const PROJECTS = [
     tag: "EDUCATION",
     image: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&q=80&w=1600",
     techStack: ["Flutter Web", "Flutter Mobile", "Agora RTC", "Provider", "REST APIs", "Notifications", "Background Services", "Firebase", "PayPal", "Razorpay"],
+    details: "A parallel application within the MDM ecosystem designed specifically for professional networking and structural tracking. Developed across web and mobile using Flutter, it utilizes highly responsive Provider state streams paired tightly against Firebase Realtime Database structures for instantaneous chat functionality prior to transitioning to stable peer-to-peer Agora RTC feeds.",
     challenges: "Scaling real-time mentoring session scheduling and chat architectures without overloading the primary database with high-frequency ping responses.",
     solutions: "Decoupled the chat engine via Firebase Realtime infrastructure and Provider, ensuring lightweight, instant messaging perfectly synced alongside robust Agora video rendering."
   },
@@ -47,6 +50,7 @@ const PROJECTS = [
     tag: "ED TECH",
     image: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&q=80&w=1600",
     techStack: ["Flutter", "Custom Animations", "Firebase", "BLOC", "REST APIs", "Notifications"],
+    details: "A highly-interactive early-education platform prototyped entirely in Flutter utilizing specialized Custom Painter logic and dynamic UI component trees. By binding robust BLoC state controllers directly bridging Firebase endpoints and REST APIs, I successfully pushed true native 60fps framerates inside interactive video environments.",
     challenges: "Achieving buttery-smooth 60fps animations for kids without causing thermal throttling on mid-range devices.",
     solutions: "Migrated complex UI animations to specialized native Flutter painting logic and optimized the BLoC render tree, unlocking native-grade accelerated rendering and significantly boosting average child session durations."
   },
@@ -56,6 +60,7 @@ const PROJECTS = [
     tag: "AI ANALYTICS",
     image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80&w=1600",
     techStack: ["Flutter", "Custom Animations", "Firebase", "BLOC", "REST APIs", "Notifications"],
+    details: "An AI-powered performance telemetry dashboard engineered for on-the-go insurance agents. Leveraging advanced REST APIs and aggressive Firebase caching structures mapped securely behind BLoC matrices, this Flutter architecture natively parses massive datasets to render dynamic analytics graphs instantly on-device.",
     challenges: "Processing and normalizing massive, fragmented agent performance datasets for real-time visual analytics graphing.",
     solutions: "Implemented an aggressive BLoC caching layer to aggregate complex metrics instantly upon load, serving beautifully animated UI graphs natively without blocking the main interaction thread."
   },
@@ -65,6 +70,7 @@ const PROJECTS = [
     tag: "E-COMMERCE",
     image: "https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?auto=format&fit=crop&q=80&w=1600",
     techStack: ["Flutter", "Custom Animations", "Firebase", "BLOC", "REST APIs", "Notifications", "PayPal"],
+    details: "A massively scaled, full-featured eCommerce storefront deployed utilizing modern Flutter implementations. Driven deeply by reactive BLoC state trees, it integrates dynamic algorithmic product-filtering over custom REST API payloads, while utilizing strictly isolated client-side PayPal endpoints for highly secure checkout closures.",
     challenges: "Building a complex dynamic multi-parameter product filtering system that could scale across thousands of variations without UI stutter.",
     solutions: "Utilized advanced BLoC reactive state management on the client side, paired with highly optimized REST pagination strategies, allowing instant multi-parameter cart sorting and completely secure PayPal closures."
   },
@@ -74,6 +80,7 @@ const PROJECTS = [
     tag: "GAMING",
     image: "https://images.unsplash.com/photo-1614729939124-032f0b56c9ce?auto=format&fit=crop&q=80&w=1600",
     techStack: ["Flutter", "Flame Engine", "GetX", "Notifications", "Firebase"],
+    details: "A radically optimized geometric space shooter engine constructed directly onto the Flutter Flame Engine array. Completely bypassing the standard rigid UI widget tree, I leveraged GetX state navigation logic seamlessly executing across Firebase-backed leaderboards to render hundreds of independent collision-based particle physics systems natively per frame.",
     challenges: "Managing hundreds of simultaneous active game objects and raw projectile collision calculations within a standard Flutter hierarchy.",
     solutions: "Completely bypassed the standard widget tree by anchoring the entire game logic inside the Flame Game Engine Loop natively, successfully rendering extreme particle collisions effortlessly using GetX routing."
   },
@@ -83,6 +90,7 @@ const PROJECTS = [
     tag: "UTILITY",
     image: "https://images.unsplash.com/photo-1512428559087-560fa5ceab42?auto=format&fit=crop&q=80&w=1600",
     techStack: ["Flutter", "QR Code Scanner", "Hive"],
+    details: "A purely isolated offline-first utility architecture structured flawlessly in Flutter. By intentionally eliminating server dependencies, the application interfaces primarily with the highly-optimized Hive NoSQL database protocol to execute instantaneous native read, write, and dynamic graphical QR customizations locally on the client's drive.",
     challenges: "Maintaining offline, extremely reliable high-speed data persistence across massive amounts of generated, highly-customized graphical QR outputs.",
     solutions: "Leveraged the Hive NoSQL architecture for lightning-fast local storage, ensuring near-instantaneous offline read/write operations and fully flawless QR customization retrieval without web dependencies."
   },
@@ -92,6 +100,7 @@ const PROJECTS = [
     tag: "NAVIGATION",
     image: "https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&q=80&w=1600",
     techStack: ["Flutter", "Google Maps", "Firebase(cloud, realtime database and authentication)"],
+    details: "An aggressive real-time agent tracking and global coordination grid heavily embedded over native Google Maps structures. Designed in Flutter utilizing deeply synced Firebase Cloud, Realtime Database, and Authentication protocols to instantly track live coordinate markers and seamlessly cluster positional shifts globally.",
     challenges: "Maintaining absolutely accurate, real-time map marker positioning models for multiple inter-communicating clients tracking dynamically on Google Maps.",
     solutions: "Utilized Firebase Realtime Database for instantaneous coordinate synchronization combined with specialized Google Maps projection clustering to inherently prevent mapping UI clutter on heavy agent geographic overlaps."
   },
@@ -101,6 +110,7 @@ const PROJECTS = [
     tag: "LIFESTYLE",
     image: "https://images.unsplash.com/photo-1532968961962-810cb8ce6645?auto=format&fit=crop&q=80&w=1600",
     techStack: ["Flutter", "Firebase(cloud, realtime database and authentication)"],
+    details: "A heavily logic-driven celestial tracking schema capable of digesting enormous mathematical algorithms. Leveraging Flutter integrated completely across the Firebase server-suite (Auth, Cloud Functions, Realtime DB), it reliably translates and caches immense matrix-level timescale shifts directly into highly comprehensive graphical UI projections.",
     challenges: "Translating extreme mathematical precision and massive localized timezone shifting algorithms required for perfectly synchronized astrological charts.",
     solutions: "Engineered a specific internal custom logic matrix utilizing massive datasets securely piped through Firebase, ensuring daily predictions algorithmically aligned instantly across any global user locale shift."
   }

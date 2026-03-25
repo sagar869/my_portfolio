@@ -43,7 +43,7 @@ const Contact = () => {
           </div>
 
           <div className="flex gap-6 mt-4">
-            <a href="https://github.com" target="_blank" rel="noopener noreferrer" className="p-4 rounded-full border border-white/5 hover:bg-white hover:text-black transition-all flex items-center justify-center">
+            <a href="https://github.com/sagar869" target="_blank" rel="noopener noreferrer" className="p-4 rounded-full border border-white/5 hover:bg-white hover:text-black transition-all flex items-center justify-center">
               <Github size={24} />
             </a>
             <a href="https://www.linkedin.com/in/sagar-singh-30a882194" target="_blank" rel="noopener noreferrer" className="p-4 rounded-full border border-white/5 hover:bg-[#0077b5] hover:border-[#0077b5] hover:text-white transition-all flex items-center justify-center">
