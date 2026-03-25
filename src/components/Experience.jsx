@@ -3,10 +3,10 @@ import { motion } from 'framer-motion';
 
 const EXPERIENCE = [
   {
-    company: "LARSEN & TOUBRO (L&T)",
+    company: "LARSEN & TOUBRO (L&T) - R&D",
     role: "Senior Software Developer",
     date: "2025 - PRESENT",
-    desc: "Spearheading cross-platform solutions and enterprise-grade application architectures for one of India's largest tech conglomerates. Focusing on scalable system design, native integrations, and establishing robust CI/CD pipelines to streamline deployment cycles across multiple internal mobile workflows."
+    desc: "Spearheading advanced Research & Development (R&D) initiatives and enterprise-grade cross-platform application architectures for one of India's largest conglomerates. Engineering massive-scale geopositioning tools and internal mobile platforms utilizing a high-performance stack of Flutter, React, Node.js, Python, and PostGIS. Designing secure intranet infrastructure, optimizing extreme asynchronous data flows, and architecting highly-complex server configurations capable of serving critical offline maps natively. Currently leading architectural R&D into Generative AI workflows, zero-downtime CI/CD pipelines, and advanced spatial telemetry."
   },
   {
     company: "MYDOCMATE",
@@ -16,7 +16,7 @@ const EXPERIENCE = [
   },
   {
     company: "IT'S DIGITAL ERA",
-    role: "Flutter Developer",  
+    role: "Flutter Developer",
     date: "2023 - 2024",
     desc: "Built highly responsive and adaptive mobile user interfaces. Dramatically improved app load times and overall stability through rigorous performance benchmarking, code optimization, and refactoring legacy widgets into reusable component libraries."
   },
@@ -103,10 +103,10 @@ const Experience = () => {
                       {exp.role}
                     </h3>
                     <div className="mt-3 text-lg md:text-2xl font-light text-white/50 tracking-wide italic">
-                       {exp.company}
+                      {exp.company}
                     </div>
                   </div>
-                  
+
                   <div className="hidden md:block font-black text-white/5 text-6xl md:text-8xl select-none group-hover:text-white/10 transition-colors duration-500 -mt-2">
                     0{index + 1}
                   </div>
@@ -155,10 +155,10 @@ const Experience = () => {
                       {exp.role}
                     </h3>
                     <div className="mt-3 text-lg md:text-2xl font-light text-white/50 tracking-wide italic">
-                       {exp.company}
+                      {exp.company}
                     </div>
                   </div>
-                  
+
                   <div className="hidden md:block font-black text-white/5 text-6xl md:text-8xl select-none group-hover:text-white/10 transition-colors duration-500 -mt-2">
                     0{index + 1}
                   </div>
@@ -221,10 +221,10 @@ const Experience = () => {
                       {edu.role}
                     </h3>
                     <div className="mt-3 text-lg md:text-2xl font-light text-white/50 tracking-wide italic">
-                       {edu.company}
+                      {edu.company}
                     </div>
                   </div>
-                  
+
                   <div className="hidden md:block font-black text-white/5 text-6xl md:text-8xl select-none group-hover:text-white/10 transition-colors duration-500 -mt-2 shrink-0">
                     0{index + 1}
                   </div>
