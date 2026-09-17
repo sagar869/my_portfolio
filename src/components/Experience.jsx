@@ -3,10 +3,10 @@ import { motion } from 'framer-motion';
 
 const EXPERIENCE = [
   {
-    company: "LARSEN & TOUBRO (L&T) - R&D",
+    company: "LARSEN & TOUBRO (L&T) - EPS",
     role: "Senior Software Developer",
     date: "2025 - PRESENT",
-    desc: "Spearheading advanced Research & Development (R&D) initiatives and enterprise-grade cross-platform application architectures for one of India's largest conglomerates. Engineering massive-scale geopositioning tools and internal mobile platforms utilizing a high-performance stack of Flutter, React, Node.js, Python, and PostGIS. Designing secure intranet infrastructure, optimizing extreme asynchronous data flows, and architecting highly-complex server configurations capable of serving critical offline maps natively. Currently leading architectural R&D into Generative AI workflows, zero-downtime CI/CD pipelines, and advanced spatial telemetry."
+    desc: "Spearheading advanced Research & Development initiatives and enterprise-grade cross-platform application architectures for one of India's largest conglomerates. Engineering massive-scale geopositioning tools and internal mobile platforms utilizing a high-performance stack of Flutter, React, Node.js, Python, and PostGIS. Designing secure intranet infrastructure, optimizing extreme asynchronous data flows, and architecting highly-complex server configurations capable of serving critical offline maps natively. Currently leading architectural R&D into Generative AI workflows, autonomous AI agents, multi-bot orchestration, prompt engineering pipelines, zero-downtime CI/CD, and advanced spatial telemetry."
   },
   {
     company: "MYDOCMATE",
@@ -39,12 +39,13 @@ const FREELANCE = [
     company: "GLOBAL CLIENTS",
     role: "Independent FullStack & App Developer",
     date: "2023 - PRESENT",
-    desc: "Led end-to-end architecture and implementation of over 20+ specialized mobile applications and web solutions for an international client base. Orchestrated the full project lifecycle encompassing UI/UX design translation, scalable state management (BLoC/Provider), and complex, highly available backend architectures (Firebase/Node.js). Maintained a perfect record of robust code health and 100% on-time delivery across highly diverse industries.",
+    desc: "Led end-to-end architecture and implementation of over 20+ specialized mobile applications, AI agent systems, and web solutions for an international client base. Orchestrated the full project lifecycle encompassing UI/UX design translation, scalable state management (BLoC/Provider), prompt engineering pipelines, and complex, highly available backend architectures (Firebase/Node.js/LLMs). Maintained a perfect record of robust code health and 100% on-time delivery across highly diverse industries.",
     works: [
+      "Autonomous AI Agents & Chatbots (Prompt engineering, tool execution & LLM automation)",
       "Personal Portfolio Website (Interactive UI with modern React architecture)",
       "Customer Calling App (Native dial integrations and contact management)",
       "Custom Invoicing App (Automated billing and ledger generation)",
-      "Specialized Utility Applications (Various multi-purpose tools)",
+      "Specialized Utility Applications & Bots (Multi-purpose automated tooling)",
       "Boutique eCommerce Platforms (Agile digital storefront prototypes)"
     ]
   }
@@ -69,50 +70,58 @@ const EDUCATION = [
 const Experience = () => {
   return (
     <section id="experience" className="py-32 px-6 max-w-7xl mx-auto border-t border-white/5 bg-[#0a0a0a]">
-      <div className="flex flex-col md:flex-row gap-24">
+      <div className="flex flex-col md:flex-row gap-16 md:gap-24">
         <div className="w-full md:w-1/3">
           <div className="font-dot text-xs mb-8 text-white/40 uppercase tracking-[0.4em]">CAREER_TIMELINE</div>
           <h2 className="text-5xl md:text-7xl font-black uppercase text-white/90 tracking-widest">JOURNEY</h2>
         </div>
 
-        <div className="w-full md:w-2/3 relative pl-12">
+        <div className="w-full md:w-2/3 relative md:pl-12">
           {/* Vertical Timeline Line */}
-          <div className="absolute left-[3px] top-0 w-[1px] h-full bg-white/10 hidden md:block"></div>
+          <div className="absolute left-0 top-3 bottom-0 w-[1px] bg-gradient-to-b from-white/20 via-white/10 to-transparent hidden md:block"></div>
 
-          <div className="flex flex-col gap-24">
+          <div className="flex flex-col gap-20">
             {EXPERIENCE.map((exp, index) => (
               <motion.div
                 key={index}
                 initial={{ opacity: 0, x: 20 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: index * 0.2 }}
-                className="relative pl-12 md:pl-0 group"
+                transition={{ duration: 0.6, delay: index * 0.15 }}
+                className="relative border-l border-white/10 pl-6 md:border-l-0 md:pl-0 group"
               >
-                {/* Elegant Timeline Dot */}
-                <div className="absolute -left-[54.5px] top-[10px] hidden md:flex items-center justify-center">
-                  <div className="w-5 h-5 rounded-full bg-black border-[2px] border-white/30 group-hover:border-white transition-all duration-500 z-10 flex items-center justify-center shadow-lg">
-                    <div className="w-2 h-2 rounded-full bg-transparent group-hover:bg-white transition-all duration-500 shadow-[0_0_10px_white]"></div>
+                {/* Timeline Dot */}
+                <div className="absolute -left-12 top-2 hidden md:flex items-center justify-center w-[1px]">
+                  <div className="w-4 h-4 rounded-full bg-black border border-white/30 group-hover:border-white group-hover:scale-110 transition-all duration-300 flex items-center justify-center -ml-[7px]">
+                    <div className="w-1.5 h-1.5 rounded-full bg-white/40 group-hover:bg-white group-hover:shadow-[0_0_8px_white] transition-all"></div>
                   </div>
                 </div>
 
-                <div className="flex flex-col md:flex-row justify-between items-start gap-8 mb-6 relative">
+                <div className="flex flex-col md:flex-row justify-between items-start gap-8 mb-4 relative">
                   <div className="flex flex-col">
-                    <div className="font-dot text-xs text-white/40 tracking-[0.4em] mb-3 uppercase group-hover:text-white/70 transition-colors">{exp.date}</div>
-                    <h3 className="text-3xl md:text-5xl font-black uppercase tracking-tight text-white/80 group-hover:text-white transition-all duration-500">
+                    <div className="font-dot text-xs text-white/40 tracking-[0.35em] mb-2 uppercase group-hover:text-white/70 transition-colors flex items-center gap-2">
+                      {exp.date.includes("PRESENT") && (
+                        <span className="relative flex h-2 w-2">
+                          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                          <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                        </span>
+                      )}
+                      {exp.date}
+                    </div>
+                    <h3 className="text-2xl md:text-4xl font-black uppercase tracking-tight text-white/90 group-hover:text-white transition-all duration-300">
                       {exp.role}
                     </h3>
-                    <div className="mt-3 text-lg md:text-2xl font-light text-white/50 tracking-wide italic">
+                    <div className="mt-2 text-base md:text-xl font-light text-white/60 tracking-wide">
                       {exp.company}
                     </div>
                   </div>
 
-                  <div className="hidden md:block font-black text-white/5 text-6xl md:text-8xl select-none group-hover:text-white/10 transition-colors duration-500 -mt-2">
+                  <div className="hidden md:block font-black text-white/5 text-6xl md:text-7xl select-none group-hover:text-white/15 transition-colors duration-500 -mt-2">
                     0{index + 1}
                   </div>
                 </div>
 
-                <p className="text-white/50 leading-relaxed font-light text-base md:text-lg max-w-3xl group-hover:text-white/80 transition-colors mb-24">
+                <p className="text-white/55 leading-relaxed font-light text-base md:text-lg max-w-3xl group-hover:text-white/80 transition-colors">
                   {exp.desc}
                 </p>
               </motion.div>
@@ -121,61 +130,72 @@ const Experience = () => {
         </div>
       </div>
 
-      <div className="flex flex-col md:flex-row gap-24 mt-48">
+      <div className="flex flex-col md:flex-row gap-16 md:gap-24 mt-40">
         <div className="w-full md:w-1/3">
           <div className="font-dot text-xs mb-8 text-white/40 uppercase tracking-[0.4em]">INDEPENDENT_WORK</div>
           <h2 className="text-5xl md:text-7xl font-black uppercase text-white/90 tracking-widest">FREELANCE</h2>
         </div>
 
-        <div className="w-full md:w-2/3 relative pl-12">
+        <div className="w-full md:w-2/3 relative md:pl-12">
           {/* Vertical Timeline Line */}
-          <div className="absolute left-[3px] top-0 w-[1px] h-full bg-white/10 hidden md:block"></div>
+          <div className="absolute left-0 top-3 bottom-0 w-[1px] bg-gradient-to-b from-white/20 via-white/10 to-transparent hidden md:block"></div>
 
-          <div className="flex flex-col gap-24">
+          <div className="flex flex-col gap-20">
             {FREELANCE.map((exp, index) => (
               <motion.div
                 key={index}
                 initial={{ opacity: 0, x: 20 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: index * 0.2 }}
-                className="relative pl-12 md:pl-0 group"
+                transition={{ duration: 0.6, delay: index * 0.15 }}
+                className="relative border-l border-white/10 pl-6 md:border-l-0 md:pl-0 group"
               >
-                {/* Elegant Timeline Dot */}
-                <div className="absolute -left-[54.5px] top-[10px] hidden md:flex items-center justify-center">
-                  <div className="w-5 h-5 rounded-full bg-black border-[2px] border-white/30 group-hover:border-white transition-all duration-500 z-10 flex items-center justify-center shadow-lg">
-                    <div className="w-2 h-2 rounded-full bg-transparent group-hover:bg-white transition-all duration-500 shadow-[0_0_10px_white]"></div>
+                {/* Timeline Dot */}
+                <div className="absolute -left-12 top-2 hidden md:flex items-center justify-center w-[1px]">
+                  <div className="w-4 h-4 rounded-full bg-black border border-white/30 group-hover:border-white group-hover:scale-110 transition-all duration-300 flex items-center justify-center -ml-[7px]">
+                    <div className="w-1.5 h-1.5 rounded-full bg-white/40 group-hover:bg-white group-hover:shadow-[0_0_8px_white] transition-all"></div>
                   </div>
                 </div>
 
-                <div className="flex flex-col md:flex-row justify-between items-start gap-8 mb-6 relative">
+                <div className="flex flex-col md:flex-row justify-between items-start gap-8 mb-4 relative">
                   <div className="flex flex-col">
-                    <div className="font-dot text-xs text-white/40 tracking-[0.4em] mb-3 uppercase group-hover:text-white/70 transition-colors">{exp.date}</div>
-                    <h3 className="text-3xl md:text-5xl font-black uppercase tracking-tight text-white/80 group-hover:text-white transition-all duration-500">
+                    <div className="font-dot text-xs text-white/40 tracking-[0.35em] mb-2 uppercase group-hover:text-white/70 transition-colors flex items-center gap-2">
+                      {exp.date.includes("PRESENT") && (
+                        <span className="relative flex h-2 w-2">
+                          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                          <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                        </span>
+                      )}
+                      {exp.date}
+                    </div>
+                    <h3 className="text-2xl md:text-4xl font-black uppercase tracking-tight text-white/90 group-hover:text-white transition-all duration-300">
                       {exp.role}
                     </h3>
-                    <div className="mt-3 text-lg md:text-2xl font-light text-white/50 tracking-wide italic">
+                    <div className="mt-2 text-base md:text-xl font-light text-white/60 tracking-wide">
                       {exp.company}
                     </div>
                   </div>
 
-                  <div className="hidden md:block font-black text-white/5 text-6xl md:text-8xl select-none group-hover:text-white/10 transition-colors duration-500 -mt-2">
+                  <div className="hidden md:block font-black text-white/5 text-6xl md:text-7xl select-none group-hover:text-white/15 transition-colors duration-500 -mt-2">
                     0{index + 1}
                   </div>
                 </div>
 
-                <p className="text-white/50 leading-relaxed font-light text-base md:text-lg max-w-3xl group-hover:text-white/80 transition-colors mb-12">
+                <p className="text-white/55 leading-relaxed font-light text-base md:text-lg max-w-3xl group-hover:text-white/80 transition-colors mb-8">
                   {exp.desc}
                 </p>
 
                 {exp.works && (
-                  <div className="mb-24 pt-8 border-t border-white/10 w-full max-w-3xl">
-                    <div className="font-dot text-[10px] text-white/50 uppercase tracking-[0.3em] mb-6">Notable Independent Deliveries</div>
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div className="pt-6 border-t border-white/10 w-full max-w-3xl">
+                    <div className="font-dot text-[10px] text-white/50 uppercase tracking-[0.3em] mb-5 flex items-center gap-2">
+                      <span className="w-1.5 h-1.5 rounded-full bg-white/30"></span>
+                      Notable Independent Deliveries
+                    </div>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                       {exp.works.map((work, wIdx) => (
-                        <div key={wIdx} className="flex items-start gap-4">
-                          <span className="text-white/20 mt-1.5 shrink-0 transition-colors group-hover:text-white/60">●</span>
-                          <span className="text-white/60 text-sm md:text-base font-light group-hover:text-white/90 transition-colors">{work}</span>
+                        <div key={wIdx} className="glass-card p-3.5 rounded-sm flex items-start gap-3 border border-white/10 hover:border-white/20 transition-all">
+                          <span className="text-white/30 font-dot text-xs mt-0.5">0{wIdx + 1}</span>
+                          <span className="text-white/70 text-sm font-light group-hover:text-white transition-colors">{work}</span>
                         </div>
                       ))}
                     </div>
@@ -187,50 +207,50 @@ const Experience = () => {
         </div>
       </div>
 
-      <div className="flex flex-col md:flex-row gap-24 mt-48">
+      <div className="flex flex-col md:flex-row gap-16 md:gap-24 mt-40">
         <div className="w-full md:w-1/3">
           <div className="font-dot text-xs mb-8 text-white/40 uppercase tracking-[0.4em]">ACADEMIC_HISTORY</div>
           <h2 className="text-5xl md:text-7xl font-black uppercase text-white/90 tracking-widest">EDUCATION</h2>
         </div>
 
-        <div className="w-full md:w-2/3 relative pl-12">
+        <div className="w-full md:w-2/3 relative md:pl-12">
           {/* Vertical Timeline Line */}
-          <div className="absolute left-[3px] top-0 w-[1px] h-full bg-white/10 hidden md:block"></div>
+          <div className="absolute left-0 top-3 bottom-0 w-[1px] bg-gradient-to-b from-white/20 via-white/10 to-transparent hidden md:block"></div>
 
-          <div className="flex flex-col gap-24">
+          <div className="flex flex-col gap-20">
             {EDUCATION.map((edu, index) => (
               <motion.div
                 key={index}
                 initial={{ opacity: 0, x: 20 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: index * 0.2 }}
-                className="relative pl-12 md:pl-0 group"
+                transition={{ duration: 0.6, delay: index * 0.15 }}
+                className="relative border-l border-white/10 pl-6 md:border-l-0 md:pl-0 group"
               >
-                {/* Elegant Timeline Dot */}
-                <div className="absolute -left-[54.5px] top-[10px] hidden md:flex items-center justify-center">
-                  <div className="w-5 h-5 rounded-full bg-black border-[2px] border-white/30 group-hover:border-white transition-all duration-500 z-10 flex items-center justify-center shadow-lg">
-                    <div className="w-2 h-2 rounded-full bg-transparent group-hover:bg-white transition-all duration-500 shadow-[0_0_10px_white]"></div>
+                {/* Timeline Dot */}
+                <div className="absolute -left-12 top-2 hidden md:flex items-center justify-center w-[1px]">
+                  <div className="w-4 h-4 rounded-full bg-black border border-white/30 group-hover:border-white group-hover:scale-110 transition-all duration-300 flex items-center justify-center -ml-[7px]">
+                    <div className="w-1.5 h-1.5 rounded-full bg-white/40 group-hover:bg-white group-hover:shadow-[0_0_8px_white] transition-all"></div>
                   </div>
                 </div>
 
-                <div className="flex flex-col md:flex-row justify-between items-start gap-8 mb-6 relative">
+                <div className="flex flex-col md:flex-row justify-between items-start gap-8 mb-4 relative">
                   <div className="flex flex-col">
-                    <div className="font-dot text-xs text-white/40 tracking-[0.4em] mb-3 uppercase group-hover:text-white/70 transition-colors">{edu.date}</div>
-                    <h3 className="text-3xl md:text-5xl font-black uppercase tracking-tight text-white/80 group-hover:text-white transition-all duration-500 max-w-2xl">
+                    <div className="font-dot text-xs text-white/40 tracking-[0.35em] mb-2 uppercase group-hover:text-white/70 transition-colors">{edu.date}</div>
+                    <h3 className="text-2xl md:text-4xl font-black uppercase tracking-tight text-white/90 group-hover:text-white transition-all duration-300 max-w-2xl">
                       {edu.role}
                     </h3>
-                    <div className="mt-3 text-lg md:text-2xl font-light text-white/50 tracking-wide italic">
+                    <div className="mt-2 text-base md:text-xl font-light text-white/60 tracking-wide">
                       {edu.company}
                     </div>
                   </div>
 
-                  <div className="hidden md:block font-black text-white/5 text-6xl md:text-8xl select-none group-hover:text-white/10 transition-colors duration-500 -mt-2 shrink-0">
+                  <div className="hidden md:block font-black text-white/5 text-6xl md:text-7xl select-none group-hover:text-white/15 transition-colors duration-500 -mt-2 shrink-0">
                     0{index + 1}
                   </div>
                 </div>
 
-                <p className="text-white/50 leading-relaxed font-light text-base md:text-lg max-w-3xl group-hover:text-white/80 transition-colors mb-24">
+                <p className="text-white/55 leading-relaxed font-light text-base md:text-lg max-w-3xl group-hover:text-white/80 transition-colors">
                   {edu.desc}
                 </p>
               </motion.div>

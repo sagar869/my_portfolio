@@ -37,9 +37,18 @@ const AnimatedCounter = ({ from = 0, to, duration = 2, decimals = 0, suffix = ""
 
 const SKILLS = [
   {
+    category: "AI, AGENTS & PROMPTING",
+    items: [
+      "AUTONOMOUS AI AGENTS & BOTS",
+      "ADVANCED PROMPT ENGINEERING",
+      "MULTI-AGENT WORKFLOWS",
+      "LLM INTEGRATION (GEMINI, OPENAI, CLAUDE)",
+    ]
+  },
+  {
     category: "FLUTTER & DART",
     items: [
-      "STATE MGMT (BLOC, PROVIDER, RIVERPOD)",
+      "STATE MGMT (BLOC, PROVIDER, RIVERPOD, GETX)",
       "MAPS INTEGRATION",
       "AGORA RTC ENGINE",
       "FLAME ENGINE",
@@ -53,6 +62,7 @@ const SKILLS = [
     items: [
       "REACT",
       "JAVASCRIPT",
+      "FLUTTER WEB",
       "RESPONSIVE UI"
     ]
   },
@@ -75,6 +85,7 @@ const SKILLS = [
     items: [
       "GEO SERVER",
       "POSTGIS",
+      "MAPTILER",
       "SPATIAL DATA ANALYSIS",
       "GENERATIVE AI",
       "GIT / VERSION CONTROL"
@@ -102,26 +113,31 @@ const About = () => {
           </h2>
           <div className="flex flex-col gap-6 text-lg text-white/70 leading-relaxed font-light mb-12 max-w-xl">
             <p>
-              Code isn't just a desk job—it's an extreme sport. I approach software architecture like a high-speed race where millisecond render times, thermal efficiency, and precision state management are the only metrics that separate the winners from the pack. For 4.5+ years, I’ve treated <strong className="text-white font-bold tracking-wide">FLUTTER</strong> and advanced cloud stacks as my primary engines, launching over 20+ elite applications built to actively outmaneuver the competition.
+              Code isn't just a desk job—it's an extreme sport. I approach software architecture like a high-speed race where millisecond render times, thermal efficiency, and precision state management are the only metrics that separate the winners from the pack. For 5+ years, I’ve treated <strong className="text-white font-bold tracking-wide">FLUTTER</strong>, advanced cloud stacks, and modern <strong className="text-white font-bold tracking-wide">AI AGENTS & BOTS</strong> as my primary engines, launching over 20+ elite applications built to actively outmaneuver the competition.
             </p>
             <p className="text-white/50 text-base">
-              Whether I'm bleeding out background GPS battery drain to zero on complex GIS systems, or crushing heavy WebRTC video buffers to maintain flawless 60fps Native UIs, I am inherently driven by the relentless chase for perfect optimization. I don't build software that just 'functions'. I engineer high-octane digital experiences designed to flat-out dominate the leaderboard.
+              Whether I'm bleeding out background GPS battery drain to zero on complex GIS systems, orchestrating autonomous AI agent workflows, prompt chains, and intelligent bots, or crushing heavy WebRTC video buffers to maintain flawless 60fps Native UIs, I am inherently driven by the relentless chase for perfect optimization. I don't build software that just 'functions'. I engineer high-octane digital experiences designed to flat-out dominate the leaderboard.
             </p>
           </div>
-          <div className="flex gap-12 mt-12 border-t border-white/5 pt-12">
-            <div>
-              <div className="text-3xl font-black">
-                <AnimatedCounter to={4.5} decimals={1} suffix="+" />
+          <div className="flex flex-wrap gap-6 mt-12 border-t border-white/10 pt-10">
+            <div className="glass-card px-6 py-4 rounded-sm border border-white/10 min-w-[140px]">
+              <div className="text-3xl md:text-4xl font-black tracking-tight text-white">
+                <AnimatedCounter to={5} decimals={0} suffix="+" />
               </div>
-              <div className="text-[10px] uppercase font-dot text-white/40 tracking-widest mt-2">Years Exp</div>
-            </div>
-            <div>
-              <div className="text-3xl font-black">
-                <AnimatedCounter to={20} suffix="+" />
+              <div className="text-[10px] uppercase font-dot text-white/50 tracking-[0.2em] mt-1.5 flex items-center gap-1.5">
+                <span className="w-1 h-1 bg-white/40"></span>
+                Years Exp
               </div>
-              <div className="text-[10px] uppercase font-dot text-white/40 tracking-widest mt-2">Projects Delivered</div>
             </div>
-
+            <div className="glass-card px-6 py-4 rounded-sm border border-white/10 min-w-[160px]">
+              <div className="text-3xl md:text-4xl font-black tracking-tight text-white">
+                <AnimatedCounter to={20} decimals={0} suffix="+" />
+              </div>
+              <div className="text-[10px] uppercase font-dot text-white/50 tracking-[0.2em] mt-1.5 flex items-center gap-1.5">
+                <span className="w-1 h-1 bg-white/40"></span>
+                Projects Delivered
+              </div>
+            </div>
           </div>
         </motion.div>
 
@@ -139,16 +155,19 @@ const About = () => {
             {SKILLS.map((skillGroup, index) => (
               <div
                 key={index}
-                className="group border border-white/5 p-6 hover:border-white/20 transition-all hover:bg-white/[0.02]"
+                className="group relative glass-card p-6 border border-white/10 hover:border-white/30 transition-all duration-300 rounded-sm"
               >
-                <div className="text-[10px] text-white/30 font-dot mb-4 uppercase tracking-[0.2em]">
-                  0{index + 1} // {skillGroup.category}
+                <div className="flex justify-between items-center mb-4">
+                  <div className="text-[10px] text-white/40 font-dot uppercase tracking-[0.2em] group-hover:text-white/70 transition-colors">
+                    0{index + 1} // {skillGroup.category}
+                  </div>
+                  <div className="w-1.5 h-1.5 rounded-full bg-white/20 group-hover:bg-white transition-colors"></div>
                 </div>
                 <div className="flex flex-wrap gap-2">
                   {skillGroup.items.map((item, iIndex) => (
                     <span
                       key={iIndex}
-                      className="text-[10px] font-bold uppercase tracking-wider text-white/60 bg-white/5 px-3 py-2 border border-white/5 group-hover:border-white/10 group-hover:text-white group-hover:bg-white/10 transition-all rounded-sm"
+                      className="text-[10px] font-medium uppercase tracking-wider text-white/70 bg-white/[0.04] px-3 py-1.5 border border-white/10 group-hover:border-white/20 group-hover:text-white group-hover:bg-white/[0.08] transition-all rounded-sm"
                     >
                       {item}
                     </span>
