@@ -1,30 +1,54 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowUpRight, X, ChevronLeft, ChevronRight } from 'lucide-react';
+import {
+  ArrowUpRight,
+  X,
+  ChevronLeft,
+  ChevronRight,
+  FolderKanban,
+  Sparkles,
+  ExternalLink,
+  CheckCircle2,
+  AlertCircle
+} from 'lucide-react';
 
 const PROJECTS = [
   {
-    title: "LOCATION AWARENESS & TRACKING",
-    realTitle: "AegisTrack (L&T)",
+    title: "LAS – Location Awareness System",
+    displayTitle: "LOCATION AWARENESS SYSTEM (L&T / DRDO)",
     logo: "/las/icon.webp",
-    desc: "Real-time geolocation tracking system with high accuracy, background sync, and battery optimization.",
-    tag: "GEOGRAPHIC INFORMATION SYSTEM",
-    status: "Enterprise R&D",
+    desc: "Mission-critical GIS location awareness with GeoServer, MapTiler, offline .tif/.shp spatial formats, and real-time geofencing.",
+    tag: "GIS & Defence",
+    status: "Enterprise & Defence",
+    featured: true,
     image: "https://images.unsplash.com/photo-1526778548025-fa2f459cd5ce?auto=format&fit=crop&q=80&w=1600",
-    screenshots: [
-      "/las/screen_1.webp",
-      "/las/screen_2.webp",
-      "/las/screen_3.webp",
-      "/las/screen_4.webp"
-    ],
-    techStack: ["Flutter", "Dart", "Flutter Map (Custom raster and vector tiles)", "Hive", "REST APIs", "WorkManager", "Geofencing", "Location Tracking", "Provider", "Notifications"],
-    details: "A sophisticated location awareness platform tracing fleet operations. Engineered entirely in Flutter and Dart, it heavily utilizes Hive NoSQL for offline caching and relies on advanced WorkManager native plugins to continually push REST API telemetry to the server natively in the background without violating OS battery protections.",
-    challenges: "Handling relentless battery drain and OS-forced background process termination without losing critical geolocation tracking data over long distances.",
-    solutions: "Engineered a custom WorkManager implementation that periodically synced Hive/SQLite location buffers with the backend, leveraging fused location providers to drastically cut GPS battery usage while maintaining hyper-accurate Background processing."
+    // screenshots: [
+    //   "/las/screen_1.webp",
+    //   "/las/screen_2.webp",
+    //   "/las/screen_3.webp",
+    //   "/las/screen_4.webp"
+    // ],
+    techStack: ["Flutter", "Dart", "GeoServer", "MapTiler", ".tif / .shp Raster & Vector Maps", "Background Geofencing", "Hive NoSQL", "Offline-to-Online Sync"],
+    details: "Developed cross-platform location-awareness capabilities for a high-reliability operational solution involving L&T and DRDO. Engineered offline mapping with GeoServer and MapTiler, handling custom .tif and .shp spatial map formats, background tracking, real-time alerts, secure authentication, and resilient offline-to-online data synchronization.",
+    challenges: "Rendering and caching massive offline geospatial raster (.tif) and vector (.shp) layers smoothly while sustaining continuous high-precision GPS tracking under hostile connectivity.",
+    solutions: "Engineered local tile caching pipelines coupled with adaptive background location queues and geofencing triggers, maintaining reliable tracking with zero data loss upon reconnection."
   },
   {
-    title: "MDM DOCTOR APP",
-    realTitle: "Mydocmate Doctor App",
+    title: "OP – Offline Communication Application",
+    displayTitle: "OFFLINE P2P NETWORKING SYSTEM",
+    desc: "Continuous offline peer-to-peer data transmission over TCP and UDP socket connections without requiring an internet connection.",
+    tag: "Networking & Sockets",
+    status: "High Reliability Protocol",
+    featured: true,
+    image: "https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&q=80&w=1600",
+    techStack: ["Flutter", "Dart", "TCP/IP Sockets", "UDP Datagrams", "Peer-to-Peer Communication", "Binary Packet Serialization", "Clean Architecture"],
+    details: "Architected a zero-internet, offline peer-to-peer communication platform. Utilizes raw TCP (Transmission Control Protocol) and UDP (User Datagram Protocol) socket connections for continuous, bidirectional data streaming between field endpoints without cloud dependency.",
+    challenges: "Achieving guaranteed continuous packet delivery over noisy, ad-hoc peer networks without connection drops or buffer overflows.",
+    solutions: "Implemented custom packet framing, automatic UDP broadcast handshakes, and TCP fallback reconnect streams with binary buffering, ensuring seamless data flow in zero-bandwidth environments."
+  },
+  {
+    title: "Mydocmate Doctor",
+    displayTitle: "MDM DOCTOR APP",
     logo: "/mdm_doc/icon.webp",
     appStore: "https://apps.apple.com/in/app/mydocmate-doctor/id6443481755",
     playStore: "https://play.google.com/store/apps/details?id=com.mydocmate.doctor_b2c&hl=en",
@@ -36,17 +60,18 @@ const PROJECTS = [
       "/mdm_doc/screen_4.webp",
       "/mdm_doc/screen_5.webp"
     ],
-    desc: "Real-time appointment scheduling and video consultations platform for doctors and patients.",
-    tag: "HEALTH TECH",
+    desc: "Cross-platform clinical teleconsultation suite featuring encrypted WebRTC video via Agora SDK, AI chatbot assistance, and prescription workflows.",
+    tag: "Health Tech",
+    featured: true,
     image: "https://images.unsplash.com/photo-1584982751601-97dcc096659c?auto=format&fit=crop&q=80&w=1600",
-    techStack: ["Flutter Web", "Flutter Mobile", "Agora RTC", "Provider", "REST APIs", "Notifications", "Background Services", "Firebase", "PayPal", "Razorpay"],
-    details: "A comprehensive healthcare teleconsultation ecosystem engineered across Flutter Web and Mobile platforms. I architected seamless real-time video infrastructures by deeply integrating the Agora RTC engine, handling secure encrypted data transmissions through Firebase. Cross-platform payments were rigidly built combining Razorpay and PayPal pipelines managed efficiently via global Provider-based state logic.",
-    challenges: "Synchronizing real-time video feeds with sensitive patient data overlays while maintaining strict health-tech security standards.",
-    solutions: "Integrated Agora RTC securely with a custom backend middleware layer, guaranteeing encrypted token exchanges and stabilizing WebRTC connections even on highly saturated low-bandwidth networks."
+    techStack: ["Flutter Web", "Flutter Mobile", "Agora RTC", "AI Chatbot", "Provider", "REST APIs", "Firebase Cloud Messaging", "Razorpay"],
+    details: "Part of the MDM healthcare ecosystem spanning Android, iOS, and Web. Contributed to a reported 25% reduction in app load time, integrated AI chatbot capabilities, and implemented Agora SDK for real-time encrypted voice/video consultations.",
+    challenges: "Synchronizing real-time interactive video with patient telemetry overlays while maintaining low latency on congested mobile networks.",
+    solutions: "Engineered dynamic bitrate fallbacks within Agora RTC alongside token exchange middleware, guaranteeing 30+ fps video continuity and crystal-clear audio."
   },
   {
-    title: "MDM PATIENTS APP",
-    realTitle: "Mydocmate Patient App",
+    title: "Mydocmate Patient",
+    displayTitle: "MDM PATIENTS APP",
     logo: "/mdm_patient/icon.webp",
     appStore: "https://apps.apple.com/in/app/mydocmate-patient/id6443452863",
     link: "https://apps.apple.com/in/app/mydocmate-patient/id6443452863",
@@ -57,17 +82,18 @@ const PROJECTS = [
       "/mdm_patient/screen_4.webp",
       "/mdm_patient/screen_5.webp"
     ],
-    desc: "Comprehensive patient portal for booking appointments, managing records, and teleconsultations.",
-    tag: "HEALTH TECH",
+    desc: "Patient portal for instant booking, EHR management, multilingual accessibility (+20% user engagement), and digital prescription history.",
+    tag: "Health Tech",
+    featured: true,
     image: "https://images.unsplash.com/photo-1530497610245-94d3c16cda28?auto=format&fit=crop&q=80&w=1600",
-    techStack: ["Flutter Web", "Flutter Mobile", "BLoC", "Firebase", "Provider", "REST APIs", "Notifications", "Background Services", "PayPal", "Razorpay", "Agora RTC"],
-    details: "The primary consumer-facing application of the MDM medical suite. It leverages an incredibly rigorous BLoC state architecture executing safe, asynchronous REST API payment verifications. Real-time Firebase Cloud Functions and native background layers were stitched beautifully to manage instant global appointment locks alongside secure Agora-driven push notifications.",
-    challenges: "Managing complex asynchronous payment states via Razorpay/PayPal and preventing overlapping appointment booking instances.",
-    solutions: "Developed a highly robust BLoC state architecture combined with remote Cloud Functions to mathematically lock appointment slots instantly during checkout, entirely eliminating double-bookings."
+    techStack: ["Flutter Web & Mobile", "BLoC Pattern", "Multilingual i18n", "Firebase DB", "Agora RTC", "Razorpay", "REST APIs"],
+    details: "The primary consumer-facing mobile application for the MDM ecosystem. Powered by a deterministic BLoC state architecture, it handles slot booking, multilingual localization, distributed payment verification, and encrypted health document storage.",
+    challenges: "Preventing concurrent overlapping slot bookings during flash doctor consultation hours without causing frontend lockups.",
+    solutions: "Developed transactional slot reservation protocols backed by Firebase Cloud Functions and BLoC optimistic concurrency, eliminating double-bookings across 10,000+ active users."
   },
   {
-    title: "MDM MENTOR APP",
-    realTitle: "Mydocmate Mentor App",
+    title: "Mydocmate Mentor",
+    displayTitle: "MDM MENTOR APP",
     logo: "/mdm_mentor/icon.webp",
     appStore: "https://apps.apple.com/in/app/mydocmate-mentor/id6469685812",
     link: "https://apps.apple.com/in/app/mydocmate-mentor/id6469685812",
@@ -76,22 +102,41 @@ const PROJECTS = [
       "/mdm_mentor/screen_2.webp",
       "/mdm_mentor/screen_3.webp",
       "/mdm_mentor/screen_4.webp",
-      "/mdm_mentor/screen_5.webp",
-      "/mdm_mentor/screen_6.webp"
+      "/mdm_mentor/screen_5.webp"
     ],
-    desc: "Mentorship matching platform with goal tracking and real-time video calling features.",
-    tag: "EDUCATION",
+    desc: "Professional healthcare and career mentorship platform with appointment scheduling, video consultations, and milestone tracking.",
+    tag: "Education",
     image: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&q=80&w=1600",
-    techStack: ["Flutter Web", "Flutter Mobile", "Agora RTC", "Provider", "REST APIs", "Notifications", "Background Services", "Firebase", "PayPal", "Razorpay"],
-    details: "A parallel application within the MDM ecosystem designed specifically for professional networking and structural tracking. Developed across web and mobile using Flutter, it utilizes highly responsive Provider state streams paired tightly against Firebase Realtime Database structures for instantaneous chat functionality prior to transitioning to stable peer-to-peer Agora RTC feeds.",
-    challenges: "Scaling real-time mentoring session scheduling and chat architectures without overloading the primary database with high-frequency ping responses.",
-    solutions: "Decoupled the chat engine via Firebase Realtime infrastructure and Provider, ensuring lightweight, instant messaging perfectly synced alongside robust Agora video rendering."
+    techStack: ["Flutter Web", "Flutter Mobile", "Agora RTC", "Provider", "Firebase", "Razorpay"],
+    details: "Built healthcare and mentorship experiences covering appointment scheduling, patient/mentor workflows, video consultations, and automated reminders. Features zero-latency live chat before seamlessly transitioning into encrypted video rooms.",
+    challenges: "Minimizing database read quotas while keeping real-time instant messaging and calendar synchronizations active across multiple tabs.",
+    solutions: "Implemented an indexed local cache layer with debounced snapshot listeners, reducing Firebase operation costs by 35% without degrading responsiveness."
   },
   {
-    title: "CUB MCPAWS",
-    realTitle: "Cub McPaws: Kids Learning App",
-    desc: "Learning app for children featuring interactive games and video playback (40% session boost).",
-    tag: "ED TECH",
+    title: "Donna for Agents",
+    displayTitle: "DONNA FOR AGENTS (AI & LOCAL LLM)",
+    desc: "AI-powered analytics platform for independent insurance brokers, combining cloud model APIs and local LLM workflows via Ollama.",
+    tag: "AI & Local LLM",
+    featured: true,
+    image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80&w=1600",
+    logo: "/donna/icon.jpeg",
+    showFrame: false,
+    screenshots: [
+      "/donna/screen_1.webp",
+      "/donna/screen_2.webp",
+      "/donna/screen_3.webp",
+      "/donna/screen_4.webp"
+    ],
+    techStack: ["Flutter", "Ollama Local LLM", "OpenAI & Gemini APIs", "Dynamic Visual Graphs", "Firebase", "BLoC Pattern"],
+    details: "An AI-powered analytics and portfolio intelligence platform for independent insurance agents and brokers. Features on-device local LLM workflows using Ollama alongside cloud AI APIs for automated policy insight extraction, commission forecasting, and cohort analysis.",
+    challenges: "Executing low-latency local LLM inferences and streaming token completions cleanly to mobile/desktop UI without blocking visual chart updates.",
+    solutions: "Architected a dedicated background inference isolate for Ollama HTTP streams, piping real-time generative tokens smoothly into the UI reactive stream."
+  },
+  {
+    title: "Cub McPaws: Kids Learning",
+    displayTitle: "CUB MCPAWS",
+    desc: "Interactive early learning platform with video playback, comments, sharing, and gamification (+40% session retention boost).",
+    tag: "EdTech & Play",
     image: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&q=80&w=1600",
     logo: "/cub_mcpaws/icon.webp",
     link: "https://play.google.com/store/apps/details?id=com.cubmcpawsapp&hl=en-IN",
@@ -103,34 +148,16 @@ const PROJECTS = [
       "/cub_mcpaws/screen_4.webp",
       "/cub_mcpaws/screen_5.webp"
     ],
-    techStack: ["Flutter", "Custom Animations", "Firebase", "BLOC", "REST APIs", "Notifications"],
-    details: "A highly-interactive early-education platform prototyped entirely in Flutter utilizing specialized Custom Painter logic and dynamic UI component trees. By binding robust BLoC state controllers directly bridging Firebase endpoints and REST APIs, I successfully pushed true native 60fps framerates inside interactive video environments.",
-    challenges: "Achieving buttery-smooth 60fps animations for kids without causing thermal throttling on mid-range devices.",
-    solutions: "Migrated complex UI animations to specialized native Flutter painting logic and optimized the BLoC render tree, unlocking native-grade accelerated rendering and significantly boosting average child session durations."
+    techStack: ["Flutter", "Custom Painter", "BLoC", "Firebase", "Interactive Video Playback"],
+    details: "Enhanced the learning and content experience with video playback, interactive comments, community sharing, and engaging pedagogical UI flows, directly driving a reported 40% increase in session retention.",
+    challenges: "Achieving butter-smooth 60fps animations for children's vector graphics without generating thermal throttling on low-spec hardware.",
+    solutions: "Transferred heavy geometry calculations to pre-baked CustomPainter render objects and optimized the widget rebuild trees, slashing UI thread CPU usage by 45%."
   },
   {
-    title: "DONNA FOR AGENTS",
-    desc: "AI-powered analytics platform designed for insurance agents to track performance.",
-    tag: "AI ANALYTICS",
-    image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80&w=1600",
-    logo: "/donna/icon.jpeg",
-    showFrame: false,
-    screenshots: [
-      "/donna/screen_1.webp",
-      "/donna/screen_2.webp",
-      "/donna/screen_3.webp",
-      "/donna/screen_4.webp"
-    ],
-    techStack: ["Flutter", "Custom Animations", "Firebase", "BLOC", "REST APIs", "Notifications"],
-    details: "An AI-powered performance telemetry dashboard engineered for on-the-go insurance agents. Leveraging advanced REST APIs and aggressive Firebase caching structures mapped securely behind BLoC matrices, this Flutter architecture natively parses massive datasets to render dynamic analytics graphs instantly on-device.",
-    challenges: "Processing and normalizing massive, fragmented agent performance datasets for real-time visual analytics graphing.",
-    solutions: "Implemented an aggressive BLoC caching layer to aggregate complex metrics instantly upon load, serving beautifully animated UI graphs natively without blocking the main interaction thread."
-  },
-  {
-    title: "RANGE PLUS",
-    realTitle: "RangePlus E-Commerce",
-    desc: "Full-featured eCommerce app with secure payments and advanced product filtering.",
-    tag: "E-COMMERCE",
+    title: "RangePlus E-Commerce",
+    displayTitle: "RANGE PLUS",
+    desc: "High-scale mobile e-commerce platform with faceted product discovery, instant filtering, and responsive checkout.",
+    tag: "E-Commerce",
     image: "https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?auto=format&fit=crop&q=80&w=1600",
     screenshots: [
       "/rangeplush/screen_1.jpeg",
@@ -138,16 +165,16 @@ const PROJECTS = [
       "/rangeplush/screen_3.jpeg",
       "/rangeplush/screen_4.jpeg"
     ],
-    techStack: ["Flutter", "Custom Animations", "Firebase", "BLOC", "REST APIs", "Notifications", "PayPal"],
-    details: "A massively scaled, full-featured eCommerce storefront deployed utilizing modern Flutter implementations. Driven deeply by reactive BLoC state trees, it integrates dynamic algorithmic product-filtering over custom REST API payloads, while utilizing strictly isolated client-side PayPal endpoints for highly secure checkout closures.",
-    challenges: "Building a complex dynamic multi-parameter product filtering system that could scale across thousands of variations without UI stutter.",
-    solutions: "Utilized advanced BLoC reactive state management on the client side, paired with highly optimized REST pagination strategies, allowing instant multi-parameter cart sorting and completely secure PayPal closures."
+    techStack: ["Flutter", "Reactive BLoC", "Payment Gateways", "REST APIs", "Cloud Messaging"],
+    details: "Led the development of application features including product discovery, advanced filtering, responsive UI, and secure payment integrations. Improved checkout conversion through user-flow and interface enhancements.",
+    challenges: "Maintaining zero UI stutter while filtering across catalogs of thousands of inventory items with varying attributes.",
+    solutions: "Constructed asynchronous debounce pipelines and virtualized lists, guaranteeing 60fps scroll stability throughout heavy product catalog navigation."
   },
   {
-    title: "GALAXY WAR",
-    realTitle: "Space War Game",
-    desc: "Space shooting game with smooth animations and responsive controls (Flutter Flame).",
-    tag: "GAMING",
+    title: "Galaxy Guardian – Flutter Flame Game",
+    displayTitle: "GALAXY GUARDIAN",
+    desc: "2D space-shooting arcade game built with Flutter Flame, implementing custom particle physics, collision detection, and gameplay loops.",
+    tag: "Mobile Gaming",
     image: "https://images.unsplash.com/photo-1614729939124-032f0b56c9ce?auto=format&fit=crop&q=80&w=1600",
     screenshots: [
       "/space_war/screen_1.webp",
@@ -156,17 +183,39 @@ const PROJECTS = [
       "/space_war/screen_4.webp",
       "/space_war/screen_5.webp"
     ],
-    techStack: ["Flutter", "Flame Engine", "GetX", "Notifications", "Firebase"],
-    details: "A radically optimized geometric space shooter engine constructed directly onto the Flutter Flame Engine array. Completely bypassing the standard rigid UI widget tree, I leveraged GetX state navigation logic seamlessly executing across Firebase-backed leaderboards to render hundreds of independent collision-based particle physics systems natively per frame.",
-    challenges: "Managing hundreds of simultaneous active game objects and raw projectile collision calculations within a standard Flutter hierarchy.",
-    solutions: "Completely bypassed the standard widget tree by anchoring the entire game logic inside the Flame Game Engine Loop natively, successfully rendering extreme particle collisions effortlessly using GetX routing."
+    techStack: ["Flutter", "Flutter Flame 2D Engine", "Collision Detection", "Custom Audio Engine", "State Management"],
+    details: "Developed a fast-paced 2D space shooter in Flutter Flame. Implemented physics animations, responsive touch joystick controls, collision detection, enemy wave spawning, and continuous gameplay loop optimization.",
+    challenges: "Running particle collision math across hundreds of simultaneous bullets without triggering garbage collection pauses.",
+    solutions: "Employed object-pooling design patterns within the Flame game loop, eliminating runtime object allocations during intensive firefights."
   },
   {
-    title: "QR MANAGER",
-    realTitle: "QR Code Scanner & Generator",
+    title: "EyeMan – Communication & Navigation",
+    displayTitle: "EYEMAN NAVIGATION",
+    desc: "Feature-rich communication and navigation application with real-time positioning, geofencing, and responsive mobile layouts.",
+    tag: "Navigation",
+    image: "https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&q=80&w=1600",
+    techStack: ["Flutter", "Google Maps SDK", "Real-Time Tracking", "Geofencing", "Firebase Realtime"],
+    details: "Designed and developed a feature-rich communication and navigation application with a seamless user experience, responsive layouts, and real-time location telemetry.",
+    challenges: "Preventing marker icon flashing and map stutter when dozens of team members update coordinates simultaneously.",
+    solutions: "Implemented smooth marker interpolation algorithms that tween coordinate changes over 500ms intervals, giving fluid visual movements."
+  },
+  {
+    title: "Hora – Astrology Application",
+    displayTitle: "HORA ASTROLOGY",
+    desc: "Astrology application featuring daily planetary predictions, Chaughadiya insights, dynamic content management, and responsive UI.",
+    tag: "Lifestyle & Math",
+    image: "https://images.unsplash.com/photo-1532968961962-810cb8ce6645?auto=format&fit=crop&q=80&w=1600",
+    techStack: ["Flutter", "Ephemeris Engine", "Dynamic Content Management", "Responsive UI", "Firestore"],
+    details: "Developed an astrology application featuring daily predictions and Chaughadiya insights. Integrated dynamic content management and responsive UI components for cross-device fidelity.",
+    challenges: "Running multi-variable planetary longitude algorithms on client devices without freezing the UI thread.",
+    solutions: "Executed heavy celestial math in background Flutter worker isolates, returning parsed coordinates cleanly to the display layer."
+  },
+  {
+    title: "QR Code Suite",
+    displayTitle: "QR MANAGER",
     logo: "/qr_scanner/icon.webp",
-    desc: "Utility app to scan, generate, and store QR codes with various custom styling options.",
-    tag: "UTILITY",
+    desc: "Privacy-focused, offline-first barcode and QR scanner/generator with local vector styling and instant export.",
+    tag: "Utility",
     image: "https://images.unsplash.com/photo-1512428559087-560fa5ceab42?auto=format&fit=crop&q=80&w=1600",
     screenshots: [
       "/qr_scanner/screen_1.webp",
@@ -177,48 +226,27 @@ const PROJECTS = [
       "/qr_scanner/screen_6.webp",
       "/qr_scanner/screen_7.webp"
     ],
-    techStack: ["Flutter", "QR Code Scanner", "Hive"],
-    details: "A purely isolated offline-first utility architecture structured flawlessly in Flutter. By intentionally eliminating server dependencies, the application interfaces primarily with the highly-optimized Hive NoSQL database protocol to execute instantaneous native read, write, and dynamic graphical QR customizations locally on the client's drive.",
-    challenges: "Maintaining offline, extremely reliable high-speed data persistence across massive amounts of generated, highly-customized graphical QR outputs.",
-    solutions: "Leveraged the Hive NoSQL architecture for lightning-fast local storage, ensuring near-instantaneous offline read/write operations and fully flawless QR customization retrieval without web dependencies."
-  },
-  {
-    title: "EYE MAN",
-    desc: "A feature-rich communication and navigation application for seamless user coordination.",
-    tag: "NAVIGATION",
-    image: "https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&q=80&w=1600",
-    techStack: ["Flutter", "Google Maps", "Firebase(cloud, realtime database and authentication)"],
-    details: "An aggressive real-time agent tracking and global coordination grid heavily embedded over native Google Maps structures. Designed in Flutter utilizing deeply synced Firebase Cloud, Realtime Database, and Authentication protocols to instantly track live coordinate markers and seamlessly cluster positional shifts globally.",
-    challenges: "Maintaining absolutely accurate, real-time map marker positioning models for multiple inter-communicating clients tracking dynamically on Google Maps.",
-    solutions: "Utilized Firebase Realtime Database for instantaneous coordinate synchronization combined with specialized Google Maps projection clustering to inherently prevent mapping UI clutter on heavy agent geographic overlaps."
-  },
-  {
-    title: "HORA ASTRO",
-    desc: "Detailed astrology app featuring daily predictions and Chaughadiya insights.",
-    tag: "LIFESTYLE",
-    image: "https://images.unsplash.com/photo-1532968961962-810cb8ce6645?auto=format&fit=crop&q=80&w=1600",
-    techStack: ["Flutter", "Firebase(cloud, realtime database and authentication)"],
-    details: "A heavily logic-driven celestial tracking schema capable of digesting enormous mathematical algorithms. Leveraging Flutter integrated completely across the Firebase server-suite (Auth, Cloud Functions, Realtime DB), it reliably translates and caches immense matrix-level timescale shifts directly into highly comprehensive graphical UI projections.",
-    challenges: "Translating extreme mathematical precision and massive localized timezone shifting algorithms required for perfectly synchronized astrological charts.",
-    solutions: "Engineered a specific internal custom logic matrix utilizing massive datasets securely piped through Firebase, ensuring daily predictions algorithmically aligned instantly across any global user locale shift."
+    techStack: ["Flutter", "Hive NoSQL", "Camera / Barcode ML", "Vector Generator"],
+    details: "An offline-first utility that operates without network permissions. Uses Hive database for sub-millisecond history search and on-device QR vector rendering.",
+    challenges: "Ensuring zero-latency camera frame scanning and instant local history persistence without cloud latency.",
+    solutions: "Integrated ML Kit barcode scanning with Hive memory-mapped files, delivering instant recognition within 100 milliseconds of viewfinder alignment."
   }
 ];
 
-
+const FILTER_TABS = ["All", "Featured", "Enterprise & GIS", "Health Tech", "AI & Sockets", "Apps & Games"];
 
 const Projects = () => {
   const [selectedProject, setSelectedProject] = useState(null);
   const [activeImageIndex, setActiveImageIndex] = useState(0);
   const [isLandscape, setIsLandscape] = useState(false);
+  const [activeFilter, setActiveFilter] = useState("All");
 
-  // Reset active image index and landscape state when selected project changes
-  React.useEffect(() => {
+  useEffect(() => {
     setActiveImageIndex(0);
     setIsLandscape(false);
   }, [selectedProject]);
 
-  // Lock body scroll when modal is open
-  React.useEffect(() => {
+  useEffect(() => {
     if (selectedProject) {
       document.body.style.overflow = 'hidden';
     } else {
@@ -229,94 +257,156 @@ const Projects = () => {
     };
   }, [selectedProject]);
 
+  const filteredProjects = PROJECTS.filter((project) => {
+    if (activeFilter === "All") return true;
+    if (activeFilter === "Featured") return project.featured;
+    if (activeFilter === "Enterprise & GIS") return project.tag.includes("GIS") || project.tag.includes("Enterprise");
+    if (activeFilter === "Health Tech") return project.tag.includes("Health");
+    if (activeFilter === "AI & Sockets") return project.tag.includes("AI") || project.tag.includes("Sockets") || project.tag.includes("Networking");
+    if (activeFilter === "Apps & Games") return project.tag.includes("Gaming") || project.tag.includes("EdTech") || project.tag.includes("Utility") || project.tag.includes("E-Commerce") || project.tag.includes("Navigation") || project.tag.includes("Lifestyle");
+    return true;
+  });
+
   return (
-    <section id="projects" className="py-32 px-6 border-t border-white/10 bg-[#050505] relative overflow-hidden">
-      {/* Decorative vertical lines */}
-      <div className="absolute top-0 left-12 w-[1px] h-full bg-white/5 pointer-events-none"></div>
-      <div className="absolute top-0 right-12 w-[1px] h-full bg-white/5 pointer-events-none"></div>
-
-      <div className="max-w-7xl mx-auto">
-        <div className="flex justify-between items-end mb-24">
-          <div>
-            <div className="font-dot text-xs mb-8 text-white/40 uppercase tracking-[0.4em]">SELECTED_WORKS</div>
-            <h2 className="text-5xl md:text-7xl font-black uppercase text-white/90">PROJECTS</h2>
+    <section id="projects" className="py-24 px-4 sm:px-6 max-w-7xl mx-auto relative">
+      {/* Section Header */}
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.6 }}
+        className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12"
+      >
+        <div>
+          <div className="section-badge mb-4">
+            <FolderKanban size={12} className="text-white" />
+            <span>Curated Portfolio</span>
           </div>
-          <div className="font-dot text-[10px] text-white/20 mb-4 hidden md:block">{PROJECTS.length.toString().padStart(2, '0')} ITEMS LOADED</div>
-
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white mb-3">
+            Featured Systems & Applications
+          </h2>
+          <p className="text-base sm:text-lg text-[#999999] max-w-xl font-normal leading-relaxed">
+            Enterprise platforms, health-tech consultation engines, and high-performance consumer applications delivered to commercial production.
+          </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
-          {PROJECTS.map((project, index) => (
+        {/* Filter Pills in Pure Monochrome */}
+        <div className="flex flex-wrap items-center gap-1.5 bg-[#121212] p-1.5 rounded-full shadow-inner">
+          {FILTER_TABS.map((tab) => (
+            <motion.button
+              key={tab}
+              whileTap={{ scale: 0.95 }}
+              onClick={() => setActiveFilter(tab)}
+              className={`text-xs font-medium px-4 py-2 rounded-full transition-all cursor-pointer ${activeFilter === tab
+                  ? 'bg-white text-black font-semibold shadow-md'
+                  : 'text-white/60 hover:text-white hover:bg-white/[0.08]'
+                }`}
+            >
+              {tab}
+            </motion.button>
+          ))}
+        </div>
+      </motion.div>
+
+      {/* Projects Grid */}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {filteredProjects.map((project, index) => {
+          return (
             <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 30 }}
+              key={project.title}
+              initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: index * 0.08 }}
-              className="group relative cursor-pointer"
+              transition={{ duration: 0.5, delay: (index % 3) * 0.08 }}
+              whileHover={{ y: -6 }}
+              className="group card-surface flex flex-col overflow-hidden cursor-pointer"
               onClick={() => setSelectedProject(project)}
             >
-              <div className="border border-white/10 group-hover:border-white/30 transition-all duration-500 overflow-hidden relative rounded-sm bg-white/[0.01]">
-                <motion.img
+              {/* Card Image Banner */}
+              <div className="relative aspect-[16/10] overflow-hidden bg-[#0A0A0A]">
+                <img
                   src={project.image}
                   alt={project.title}
-                  onError={(e) => { e.target.src = 'https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&q=80&w=800'; }}
-                  className="w-full h-[360px] md:h-[400px] object-cover grayscale brightness-60 group-hover:grayscale-0 group-hover:brightness-100 transition-all duration-700 ease-out scale-105 group-hover:scale-100"
+                  onError={(e) => {
+                    e.target.src = 'https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&q=80&w=800';
+                  }}
+                  className="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700 ease-out"
                 />
 
-                {/* View Overlay */}
-                <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center backdrop-blur-[2px]">
-                  <div className="font-dot text-xs text-white border border-white px-6 py-2.5 uppercase tracking-[0.3em] bg-black/60 shadow-xl">
-                    View Project Details
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0A] via-transparent to-transparent pointer-events-none" />
+
+                {/* Top Overlay Badge */}
+                <div className="absolute top-3.5 left-3.5 flex items-center gap-2">
+                  <span className="text-[10px] font-mono-code font-medium uppercase tracking-wider text-white/90 bg-black/70 backdrop-blur-md px-3 py-1 rounded-full shadow-sm">
+                    {project.tag}
+                  </span>
+                  {project.featured && (
+                    <span className="inline-flex items-center gap-1 text-[10px] font-mono-code uppercase tracking-wider text-white bg-white/20 backdrop-blur-md px-2.5 py-0.5 rounded-full">
+                      <Sparkles size={10} />
+                      Featured
+                    </span>
+                  )}
+                </div>
+
+                {/* App Logo if available */}
+                {project.logo && (
+                  <div className="absolute bottom-3 left-3.5 z-10 w-9 h-9 rounded-xl overflow-hidden bg-black/80 shadow-md">
+                    <img src={project.logo} alt="" className="w-full h-full object-cover" />
                   </div>
-                </div>
+                )}
 
-                {/* Corner Tag */}
-                <div className="absolute top-5 left-5 font-dot text-[10px] text-white/90 border border-white/30 px-3 py-1 bg-black/60 backdrop-blur-md uppercase tracking-[0.25em] rounded-sm">
-                  {project.tag}
-                </div>
-
-                {/* Project Index */}
-                <div className="absolute top-5 right-5 font-dot text-[10px] text-white/50 border border-white/10 px-2.5 py-1 bg-black/60 backdrop-blur-md uppercase tracking-[0.2em] rounded-sm">
-                  {(index + 1).toString().padStart(2, '0')}
+                {/* Hover CTA Indicator */}
+                <div className="absolute bottom-3 right-3.5 opacity-0 group-hover:opacity-100 transition-all duration-300 transform translate-y-2 group-hover:translate-y-0">
+                  <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-black bg-white px-3.5 py-1.5 rounded-full shadow-lg">
+                    <span>Inspect</span>
+                    <ArrowUpRight size={13} />
+                  </span>
                 </div>
               </div>
 
-              <div className="mt-6 flex justify-between items-start gap-4">
-                <div className="flex-1">
-                  <h3 className="text-xl md:text-2xl font-black uppercase tracking-wider text-white/90 group-hover:text-white transition-colors">
-                    {project.title}
-                  </h3>
-                  <p className="text-white/50 text-sm mt-2 max-w-md font-light leading-relaxed">
+              {/* Card Body */}
+              <div className="p-6 flex-1 flex flex-col justify-between">
+                <div>
+                  <div className="flex items-start justify-between gap-3 mb-2.5">
+                    <h3 className="text-base font-bold text-white group-hover:text-white/80 transition-colors">
+                      {project.title}
+                    </h3>
+                    <motion.div
+                      whileHover={{ scale: 1.15 }}
+                      className="p-1.5 rounded-full bg-white/[0.04] text-white/40 group-hover:text-white group-hover:bg-white/10 transition-colors shrink-0"
+                    >
+                      <ArrowUpRight size={15} />
+                    </motion.div>
+                  </div>
+
+                  <p className="text-xs sm:text-sm text-[#999999] line-clamp-2 leading-relaxed mb-5 font-normal">
                     {project.desc}
                   </p>
-
-                  {/* Top Tech tags preview */}
-                  {project.techStack && (
-                    <div className="flex flex-wrap gap-1.5 mt-4">
-                      {project.techStack.slice(0, 3).map((t, idx) => (
-                        <span key={idx} className="text-[9px] font-dot uppercase tracking-wider text-white/60 bg-white/[0.04] border border-white/10 px-2.5 py-1 rounded-sm">
-                          {t}
-                        </span>
-                      ))}
-                      {project.techStack.length > 3 && (
-                        <span className="text-[9px] font-dot uppercase tracking-wider text-white/40 bg-white/[0.02] border border-white/5 px-2.5 py-1 rounded-sm">
-                          +{project.techStack.length - 3} MORE
-                        </span>
-                      )}
-                    </div>
-                  )}
                 </div>
-                <div className="p-3.5 border border-white/10 group-hover:border-white group-hover:bg-white group-hover:text-black transition-all duration-300 rounded-sm shrink-0 mt-1">
-                  <ArrowUpRight size={18} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+
+                {/* Tech Pills */}
+                <div className="flex flex-wrap gap-1.5 pt-3">
+                  {project.techStack.slice(0, 3).map((tech, idx) => (
+                    <span
+                      key={idx}
+                      className="text-[10px] font-medium text-white/60 bg-white/[0.04] px-2.5 py-1 rounded-full group-hover:bg-white/[0.08] transition-colors"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                  {project.techStack.length > 3 && (
+                    <span className="text-[10px] font-medium text-white/40 bg-white/[0.02] px-2 py-1 rounded-full">
+                      +{project.techStack.length - 3}
+                    </span>
+                  )}
                 </div>
               </div>
             </motion.div>
-          ))}
-        </div>
+          );
+        })}
       </div>
 
-      {/* Project Details Modal */}
+      {/* Project Details Modal in Pure Monochrome */}
       <AnimatePresence>
         {selectedProject && (() => {
           const screenshots = selectedProject.screenshots && selectedProject.screenshots.length > 0
@@ -331,81 +421,70 @@ const Projects = () => {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              transition={{ duration: 0.2 }}
-              className="fixed inset-0 z-50 flex items-center justify-center p-3 md:p-8 bg-black/90 transform-gpu"
+              transition={{ duration: 0.25 }}
+              className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 md:p-10 bg-black/90 backdrop-blur-md"
               onClick={() => setSelectedProject(null)}
             >
               <motion.div
-                initial={{ y: 20, opacity: 0 }}
-                animate={{ y: 0, opacity: 1 }}
-                exit={{ y: 20, opacity: 0 }}
-                transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-                className="relative w-full max-w-6xl xl:max-w-7xl bg-[#0d0d0d] border border-white/15 rounded-2xl overflow-hidden flex flex-col md:flex-row max-h-[94vh] md:max-h-[90vh] shadow-2xl transform-gpu"
+                initial={{ scale: 0.94, opacity: 0, y: 20 }}
+                animate={{ scale: 1, opacity: 1, y: 0 }}
+                exit={{ scale: 0.94, opacity: 0, y: 20 }}
+                transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+                className="relative w-full max-w-5xl bg-[#0F0F0F] rounded-3xl overflow-hidden flex flex-col md:flex-row max-h-[92vh] shadow-[0_30px_100px_rgba(0,0,0,0.95)]"
                 onClick={(e) => e.stopPropagation()}
               >
                 {/* Modal Close Button */}
-                <button
+                <motion.button
+                  whileHover={{ scale: 1.1 }}
+                  whileTap={{ scale: 0.9 }}
                   onClick={() => setSelectedProject(null)}
-                  className="absolute top-4 right-4 z-30 p-2.5 bg-black/80 hover:bg-white text-white hover:text-black rounded-full transition-colors border border-white/15 cursor-pointer shadow-lg"
-                  aria-label="Close"
+                  className="absolute top-4 right-4 z-30 p-2.5 bg-black/70 hover:bg-white text-white hover:text-black rounded-full transition-all cursor-pointer shadow-lg backdrop-blur-md"
+                  aria-label="Close modal"
                 >
-                  <X size={18} />
-                </button>
+                  <X size={16} />
+                </motion.button>
 
-                {/* Left Column: Image / Screenshots Showcase */}
-                <div className="w-full md:w-[50%] lg:w-[52%] bg-[#080808] flex flex-col justify-between shrink-0 relative overflow-hidden border-b md:border-b-0 md:border-r border-white/10 min-h-[500px] md:min-h-[640px]">
-                  {/* Subtle Gradient Backdrop - Zero GPU recalculation */}
-                  <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.05)_0%,transparent_75%)] pointer-events-none" />
-                  <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-transparent to-black/85 pointer-events-none" />
+                {/* Left Showcase */}
+                <div className="w-full md:w-[48%] lg:w-[50%] bg-[#080808] flex flex-col justify-between shrink-0 relative overflow-hidden min-h-[360px] md:min-h-[580px]">
 
-                  {/* Header overlay: Tag & Counter */}
-                  <div className="relative z-10 flex items-center justify-between p-4 md:p-5">
-                    <div className="font-dot text-[10px] text-white/90 border border-white/25 px-3 py-1 bg-black/80 uppercase tracking-[0.25em] rounded-sm shadow-sm">
+                  {/* Top Bar */}
+                  <div className="relative z-10 flex items-center justify-between p-4 bg-black/50 backdrop-blur-sm">
+                    <span className="text-[11px] font-mono-code font-medium text-white/80 uppercase tracking-wider bg-white/[0.08] px-3 py-1 rounded-full">
                       {selectedProject.tag}
-                    </div>
+                    </span>
                     {hasMultipleScreens && (
-                      <div className="font-dot text-[10px] text-white/80 border border-white/15 px-2.5 py-1 bg-black/80 uppercase tracking-[0.2em] rounded-sm">
-                        {activeImageIndex + 1} / {screenshots.length}
-                      </div>
+                      <span className="text-[11px] font-mono-code text-white/60">
+                        {activeImageIndex + 1} of {screenshots.length}
+                      </span>
                     )}
                   </div>
 
-                  {/* Main Display: Smooth Smartphone / Tablet Device Mockup */}
-                  <div className="relative z-10 flex-1 flex items-center justify-center p-3 sm:p-5 overflow-hidden w-full">
+                  {/* Main Display */}
+                  <div className="relative z-10 flex-1 flex items-center justify-center p-4 sm:p-6 overflow-hidden">
                     {hasMultipleScreens ? (
-                      <div className="relative flex items-center justify-center w-full h-full min-h-[380px] md:min-h-[500px]">
+                      <div className="relative flex items-center justify-center w-full h-full">
                         {showFrame ? (
-                          /* Adaptive Clean Device Chassis */
                           <div
-                            className={`relative z-20 transition-all duration-300 bg-[#121212] border-2 border-white/20 shadow-[0_20px_50px_rgba(0,0,0,0.8)] flex items-center justify-center shrink-0 ${isLandscape
-                              ? 'w-[96%] max-w-[530px] aspect-[16/10] rounded-[2rem] p-2.5'
-                              : 'h-[400px] sm:h-[490px] md:h-[550px] lg:h-[600px] max-h-[73vh] aspect-[9/19] rounded-[2.5rem] p-2.5'
+                            className={`relative z-20 transition-all duration-300 bg-[#1A1A1A] shadow-[0_20px_50px_rgba(0,0,0,0.9)] flex items-center justify-center shrink-0 ${isLandscape
+                                ? 'w-[96%] max-w-[480px] aspect-[16/10] rounded-[1.8rem] p-2.5'
+                                : 'h-[360px] sm:h-[440px] md:h-[500px] max-h-[68vh] aspect-[9/19] rounded-[2.2rem] p-2'
                               }`}
                           >
-                            {/* Speaker Notch Pill */}
-                            {isLandscape ? (
-                              <div className="absolute left-3.5 top-1/2 -translate-y-1/2 h-14 w-3.5 bg-[#0a0a0a] rounded-full z-30 flex flex-col items-center justify-center border border-white/10 pointer-events-none">
-                                <div className="w-1.5 h-1.5 rounded-full bg-black mb-1.5 border border-white/5"></div>
-                                <div className="w-1 h-5 rounded-full bg-white/15"></div>
-                              </div>
-                            ) : (
-                              <div className="absolute top-3.5 left-1/2 -translate-x-1/2 w-16 h-3.5 bg-[#0a0a0a] rounded-full z-30 flex items-center justify-center border border-white/10 pointer-events-none">
-                                <div className="w-2 h-2 rounded-full bg-black mr-2 border border-white/5"></div>
-                                <div className="w-6 h-1 rounded-full bg-white/15"></div>
+                            {/* Device Speaker Notch */}
+                            {!isLandscape && (
+                              <div className="absolute top-3 left-1/2 -translate-x-1/2 w-14 h-3 bg-[#0A0A0A] rounded-full z-30 flex items-center justify-center pointer-events-none">
+                                <div className="w-1.5 h-1.5 rounded-full bg-white/20 mr-1.5" />
+                                <div className="w-4 h-1 rounded-full bg-white/10" />
                               </div>
                             )}
 
-                            {/* Screen Viewport */}
-                            <div
-                              className={`w-full h-full overflow-hidden bg-black relative flex items-center justify-center ${isLandscape ? 'rounded-[1.4rem]' : 'rounded-[1.9rem]'
-                                }`}
-                            >
+                            {/* Viewport Screen */}
+                            <div className="w-full h-full overflow-hidden bg-black rounded-[1.7rem] relative flex items-center justify-center">
                               <img
                                 key={activeImage}
                                 src={activeImage}
                                 alt={selectedProject.title}
                                 loading="eager"
-                                decoding="async"
                                 onLoad={(e) => {
                                   const img = e.target;
                                   if (img.naturalWidth && img.naturalHeight) {
@@ -413,74 +492,64 @@ const Projects = () => {
                                   }
                                 }}
                                 onError={(e) => {
-                                  e.target.src =
-                                    'https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&q=80&w=800';
+                                  e.target.src = 'https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&q=80&w=800';
                                 }}
-                                className={`w-full h-full animate-fadeIn transition-all duration-200 ${isLandscape ? 'object-contain' : 'object-cover object-top'
+                                className={`w-full h-full transition-opacity duration-200 ${isLandscape ? 'object-contain' : 'object-cover object-top'
                                   }`}
                               />
                             </div>
                           </div>
                         ) : (
-                          /* Frameless Image Display */
                           <div className="relative z-20 w-full h-full flex items-center justify-center">
                             <img
                               key={activeImage}
                               src={activeImage}
                               alt={selectedProject.title}
-                              loading="eager"
-                              decoding="async"
-                              onError={(e) => {
-                                e.target.src =
-                                  'https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&q=80&w=800';
-                              }}
-                              className="w-full h-full object-contain animate-fadeIn rounded-xl shadow-2xl border border-white/10"
+                              className="w-full h-full max-h-[480px] object-contain rounded-2xl shadow-2xl"
                             />
                           </div>
                         )}
 
-                        {/* Left & Right Arrow Navigation */}
-                        <button
+                        {/* Navigation Arrows */}
+                        <motion.button
+                          whileHover={{ scale: 1.1 }}
+                          whileTap={{ scale: 0.9 }}
                           onClick={(e) => {
                             e.stopPropagation();
                             setActiveImageIndex((prev) => (prev === 0 ? screenshots.length - 1 : prev - 1));
                           }}
-                          className="absolute left-2 sm:left-4 z-30 p-3 bg-black/85 hover:bg-white text-white hover:text-black rounded-full border border-white/20 transition-colors cursor-pointer shadow-xl active:scale-95"
+                          className="absolute left-1 sm:left-3 z-30 p-2.5 bg-black/80 hover:bg-white text-white hover:text-black rounded-full transition-all cursor-pointer shadow-lg"
                           aria-label="Previous screenshot"
                         >
-                          <ChevronLeft size={20} />
-                        </button>
-                        <button
+                          <ChevronLeft size={18} />
+                        </motion.button>
+                        <motion.button
+                          whileHover={{ scale: 1.1 }}
+                          whileTap={{ scale: 0.9 }}
                           onClick={(e) => {
                             e.stopPropagation();
                             setActiveImageIndex((prev) => (prev === screenshots.length - 1 ? 0 : prev + 1));
                           }}
-                          className="absolute right-2 sm:right-4 z-30 p-3 bg-black/85 hover:bg-white text-white hover:text-black rounded-full border border-white/20 transition-colors cursor-pointer shadow-xl active:scale-95"
+                          className="absolute right-1 sm:right-3 z-30 p-2.5 bg-black/80 hover:bg-white text-white hover:text-black rounded-full transition-all cursor-pointer shadow-lg"
                           aria-label="Next screenshot"
                         >
-                          <ChevronRight size={20} />
-                        </button>
+                          <ChevronRight size={18} />
+                        </motion.button>
                       </div>
                     ) : (
-                      <div className="w-full h-full p-3 flex items-center justify-center">
+                      <div className="w-full h-full flex items-center justify-center p-2">
                         <img
                           src={activeImage}
                           alt={selectedProject.title}
-                          loading="eager"
-                          decoding="async"
-                          onError={(e) => {
-                            e.target.src =
-                              'https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&q=80&w=800';
-                          }}
-                          className={`w-full h-full max-h-[550px] ${showFrame ? 'object-cover' : 'object-contain'} rounded-xl border border-white/10 shadow-xl`}
+                          className="w-full h-full max-h-[460px] object-contain rounded-2xl shadow-xl"
                         />
                       </div>
                     )}
                   </div>
 
-                  {/* Thumbnail Row for multi-screens */}
+                  {/* Thumbnail Row */}
                   {hasMultipleScreens && (
-                    <div className="relative z-10 py-3.5 px-4 bg-black/90 border-t border-white/10 flex items-center justify-center gap-3 overflow-x-auto">
+                    <div className="relative z-10 py-3 px-4 bg-black/80 flex items-center justify-center gap-2 overflow-x-auto">
                       {screenshots.map((shot, sIdx) => (
                         <button
                           key={sIdx}
@@ -488,17 +557,15 @@ const Projects = () => {
                             e.stopPropagation();
                             setActiveImageIndex(sIdx);
                           }}
-                          className={`relative shrink-0 rounded-lg overflow-hidden border transition-all duration-200 cursor-pointer ${activeImageIndex === sIdx
-                            ? 'border-white scale-105 shadow-md ring-2 ring-white/70'
-                            : 'border-white/20 opacity-40 hover:opacity-90'
+                          className={`relative shrink-0 rounded-lg overflow-hidden transition-all cursor-pointer ${activeImageIndex === sIdx
+                              ? 'scale-105 ring-2 ring-white shadow-md'
+                              : 'opacity-40 hover:opacity-85'
                             }`}
                         >
                           <img
                             src={shot}
-                            alt={`Preview ${sIdx + 1}`}
-                            loading="lazy"
-                            decoding="async"
-                            className="w-11 h-18 md:w-13 md:h-20 object-cover object-center bg-black"
+                            alt=""
+                            className="w-10 h-16 object-cover object-center bg-black"
                           />
                         </button>
                       ))}
@@ -506,116 +573,128 @@ const Projects = () => {
                   )}
                 </div>
 
-                {/* Right Column: Project Details Info */}
-                <div className="w-full md:w-[50%] lg:w-[48%] p-6 md:p-8 lg:p-10 flex flex-col overflow-y-auto max-h-[55vh] md:max-h-[90vh]">
-                  <div className="font-dot text-xs text-white/40 mb-3 uppercase tracking-[0.4em]">PROJECT_DETAILS</div>
+                {/* Right Details Panel */}
+                <div className="w-full md:w-[52%] lg:w-[50%] p-6 sm:p-8 flex flex-col overflow-y-auto max-h-[60vh] md:max-h-[92vh]">
 
-                  {/* Header with App Logo */}
-                  <div className="flex items-start gap-4 mb-4">
+                  {/* Header Title with Logo */}
+                  <div className="flex items-start gap-4 mb-5">
                     {selectedProject.logo && (
                       <img
                         src={selectedProject.logo}
-                        alt={`${selectedProject.title} logo`}
-                        className="w-12 h-12 md:w-14 md:h-14 rounded-xl border border-white/20 object-cover shadow-lg shrink-0 bg-black/40 mt-1"
+                        alt=""
+                        className="w-12 h-12 rounded-2xl object-cover shadow-md shrink-0 bg-white/5"
                       />
                     )}
                     <div>
-                      <h3 className="text-2xl md:text-3xl lg:text-4xl font-black uppercase text-white leading-tight">
+                      <h3 className="text-xl sm:text-2xl font-bold text-white tracking-tight leading-tight">
                         {selectedProject.title}
                       </h3>
-                      {selectedProject.realTitle && (
-                        <div className="text-emerald-400 font-dot text-xs md:text-sm uppercase tracking-wider mt-1.5 flex items-center gap-1.5">
-                          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-                          {selectedProject.realTitle}
+                      {selectedProject.displayTitle && selectedProject.displayTitle !== selectedProject.title && (
+                        <div className="text-xs font-mono-code text-white/50 uppercase tracking-wider mt-1">
+                          {selectedProject.displayTitle}
                         </div>
                       )}
                     </div>
                   </div>
 
-                  <div className="w-12 h-[2px] bg-white/20 mb-6 shrink-0"></div>
-
-                  <p className="text-white/70 text-base md:text-lg leading-relaxed font-light mb-8">
+                  {/* Narrative Details */}
+                  <p className="text-sm sm:text-base text-white/85 leading-relaxed font-normal mb-6">
                     {selectedProject.details || selectedProject.desc}
                   </p>
 
-                  {/* Challenges and Solutions Render Block */}
+                  {/* Challenges & Solutions in Pure Monochrome */}
                   {selectedProject.challenges && selectedProject.solutions && (
-                    <div className="flex flex-col gap-4 mb-8">
-                      <div className="bg-white/[0.02] border border-white/10 p-5 rounded-md relative overflow-hidden transition-all hover:border-red-500/30">
-                        <div className="absolute top-0 left-0 w-1 h-full bg-red-500/70"></div>
-                        <h4 className="font-dot text-[10px] text-white/70 uppercase tracking-[0.3em] mb-2 flex items-center gap-1.5">
-                          <span className="w-1.5 h-1.5 rounded-full bg-red-400"></span>
-                          System Objective / Challenge
-                        </h4>
-                        <p className="text-white/60 text-sm leading-relaxed">{selectedProject.challenges}</p>
+                    <div className="space-y-3 mb-6">
+                      <div className="bg-white/[0.04] p-4 rounded-2xl">
+                        <div className="flex items-center gap-1.5 text-xs font-semibold text-white/90 mb-1.5">
+                          <AlertCircle size={14} className="text-white/60" />
+                          <span>Core Technical Challenge</span>
+                        </div>
+                        <p className="text-xs sm:text-sm text-[#999999] leading-relaxed">
+                          {selectedProject.challenges}
+                        </p>
                       </div>
-                      <div className="bg-white/[0.02] border border-white/10 p-5 rounded-md relative overflow-hidden transition-all hover:border-emerald-500/30">
-                        <div className="absolute top-0 left-0 w-1 h-full bg-emerald-500/70"></div>
-                        <h4 className="font-dot text-[10px] text-white/70 uppercase tracking-[0.3em] mb-2 flex items-center gap-1.5">
-                          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-                          Architectural Solution
-                        </h4>
-                        <p className="text-white/60 text-sm leading-relaxed">{selectedProject.solutions}</p>
-                      </div>
-                    </div>
-                  )}
 
-                  {/* Technologies Stack */}
-                  {selectedProject.techStack && (
-                    <div className="mb-8">
-                      <div className="font-dot text-[10px] text-white/40 uppercase tracking-[0.3em] mb-3">TECHNOLOGIES_USED</div>
-                      <div className="flex flex-wrap gap-2">
-                        {selectedProject.techStack.map((tech, idx) => (
-                          <span key={idx} className="text-xs font-bold uppercase tracking-wider text-white/80 bg-white/[0.04] border border-white/10 px-3.5 py-1.5 rounded-sm shadow-sm">
-                            {tech}
-                          </span>
-                        ))}
+                      <div className="bg-white/[0.04] p-4 rounded-2xl">
+                        <div className="flex items-center gap-1.5 text-xs font-semibold text-white/90 mb-1.5">
+                          <CheckCircle2 size={14} className="text-white" />
+                          <span>Engineered Solution</span>
+                        </div>
+                        <p className="text-xs sm:text-sm text-[#999999] leading-relaxed">
+                          {selectedProject.solutions}
+                        </p>
                       </div>
                     </div>
                   )}
 
-                  {/* Footer Bar: Status & Link */}
-                  <div className="mt-auto pt-6 border-t border-white/10 flex flex-wrap gap-4 justify-between items-center">
-                    <div className="text-xs font-dot text-white/40 uppercase tracking-widest flex items-center gap-2">
-                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-                      Status: <span className="text-white/80">{selectedProject.status || "Completed"}</span>
+                  {/* Tech Stack Chips */}
+                  <div className="mb-6">
+                    <div className="text-[11px] font-mono-code uppercase text-white/45 tracking-wider mb-2.5">
+                      Architecture & Technologies
+                    </div>
+                    <div className="flex flex-wrap gap-1.5">
+                      {selectedProject.techStack.map((tech, idx) => (
+                        <span
+                          key={idx}
+                          className="text-xs font-medium text-white/80 bg-white/[0.05] px-3 py-1 rounded-full"
+                        >
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Modal Footer Links */}
+                  <div className="mt-auto pt-6 flex flex-wrap items-center justify-between gap-3">
+                    <div className="text-xs text-white/50 font-mono-code flex items-center gap-2">
+                      <span className="w-2 h-2 rounded-full bg-white animate-pulse-dot" />
+                      Status: <span className="text-white/80">{selectedProject.status || "Shipped to Production"}</span>
                     </div>
 
-                    <div className="flex items-center gap-2.5 flex-wrap">
+                    <div className="flex items-center gap-2">
                       {selectedProject.appStore && (
-                        <a
+                        <motion.a
+                          whileHover={{ scale: 1.05 }}
+                          whileTap={{ scale: 0.95 }}
                           href={selectedProject.appStore}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-2 font-dot text-xs uppercase tracking-wider text-white bg-white/10 hover:bg-white/20 border border-white/20 px-3.5 py-2 rounded-sm font-bold transition-all shadow-md hover:scale-[1.02] cursor-pointer"
+                          className="btn-secondary !text-xs !py-2 !px-4 cursor-pointer"
                         >
-                          App Store <ArrowUpRight size={13} />
-                        </a>
+                          <span>App Store</span>
+                          <ExternalLink size={12} />
+                        </motion.a>
                       )}
                       {selectedProject.playStore && (
-                        <a
+                        <motion.a
+                          whileHover={{ scale: 1.05 }}
+                          whileTap={{ scale: 0.95 }}
                           href={selectedProject.playStore}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-2 font-dot text-xs uppercase tracking-wider text-black bg-white hover:bg-white/90 px-3.5 py-2 rounded-sm font-bold transition-all shadow-md hover:shadow-white/20 hover:scale-[1.02] cursor-pointer"
+                          className="btn-primary !text-xs !py-2 !px-4 cursor-pointer"
                         >
-                          Google Play <ArrowUpRight size={13} />
-                        </a>
+                          <span>Google Play</span>
+                          <ExternalLink size={12} />
+                        </motion.a>
                       )}
                       {!selectedProject.appStore && !selectedProject.playStore && selectedProject.link && (
-                        <a
+                        <motion.a
+                          whileHover={{ scale: 1.05 }}
+                          whileTap={{ scale: 0.95 }}
                           href={selectedProject.link}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-2 font-dot text-xs uppercase tracking-wider text-black bg-white hover:bg-white/90 px-4 py-2.5 rounded-sm font-bold transition-all shadow-md hover:shadow-white/20 hover:scale-[1.02] cursor-pointer"
+                          className="btn-primary !text-xs !py-2 !px-4 cursor-pointer"
                         >
-                          {selectedProject.link.includes('apple.com') ? 'App Store' : 'Play Store'} <ArrowUpRight size={14} />
-                        </a>
+                          <span>View Application</span>
+                          <ExternalLink size={12} />
+                        </motion.a>
                       )}
                     </div>
                   </div>
-                </div>
 
+                </div>
               </motion.div>
             </motion.div>
           );

@@ -1,110 +1,161 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { ArrowDownRight, Download, ChevronDown } from 'lucide-react';
+import { ArrowDownRight, Download, ChevronDown, MapPin, Sparkles } from 'lucide-react';
+import HeroProgrammingScene from './HeroProgrammingScene';
+
+const TECH_PILLS = [
+  'Flutter & Dart',
+  'Local LLM & Ollama',
+  'Clean Architecture & BLoC',
+  'Offline TCP / UDP Sockets',
+  'Geospatial & Defense Systems',
+];
 
 const Hero = () => {
-  const currentDate = new Date();
-  const year = currentDate.getFullYear();
-  const month = String(currentDate.getMonth() + 1).padStart(2, '0');
-  const day = String(currentDate.getDate()).padStart(2, '0');
-  const dynamicVersion = `${year}.${month}.${day}`;
-
   return (
-    <section className="relative min-h-screen flex flex-col justify-center items-center px-6 overflow-hidden pt-20">
-      {/* Decorative center thin vertical line */}
-      <div className="absolute top-0 w-[1px] h-full bg-white/5 left-1/2 -ml-[0.5px] pointer-events-none"></div>
+    <section className="relative min-h-[92vh] flex flex-col justify-center items-center px-4 sm:px-6 pt-32 pb-16 overflow-hidden w-full">
+      
+      {/* Atmospheric Pure Monochrome Ambient Glow */}
+      <motion.div
+        animate={{
+          scale: [1, 1.15, 1],
+          opacity: [0.35, 0.6, 0.35],
+        }}
+        transition={{
+          duration: 9,
+          repeat: Infinity,
+          ease: "easeInOut",
+        }}
+        className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[850px] h-[450px] bg-white/[0.035] rounded-full blur-[140px] pointer-events-none"
+      />
 
-      {/* Ambient center spotlight glow */}
-      <div className="absolute w-[600px] h-[350px] bg-white/[0.03] rounded-full blur-3xl pointer-events-none top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"></div>
-
-      {/* Name and Title */}
-      <div className="text-center z-10 relative">
-        {/* <motion.div
-          initial={{ opacity: 0, scale: 0.9 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
-          className="mb-4 inline-flex items-center gap-2 px-3 py-1 border border-white/10 rounded-full bg-white/[0.02] text-xs font-dot tracking-[0.5em] text-white/50"
-        >
-          <span className="w-1.5 h-1.5 rounded-full bg-white animate-blink"></span>
-          OS 1.0 PORTFOLIO
-        </motion.div> */}
-
-        <motion.h1
-          initial={{ opacity: 0, y: 40 }}
+      {/* Main Content Container */}
+      <div className="relative z-10 w-full max-w-5xl mx-auto text-center flex flex-col items-center">
+        
+        {/* Eyebrow Pill in Pure Monochrome */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.9, delay: 0.2 }}
-          className="text-7xl md:text-9xl font-black mb-6 flex flex-col items-center tracking-tighter"
+          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+          className="mb-6"
         >
-          <span className="drop-shadow-[0_0_35px_rgba(255,255,255,0.15)]">SAGAR</span>
-          <span className="text-white/20 hover:text-white/30 transition-colors duration-500">SINGH</span>
+          <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/[0.05] backdrop-blur-md text-xs font-mono-code text-white/80 shadow-sm">
+            <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse-dot" />
+            <span className="text-white">Senior Flutter Developer</span>
+            <span className="text-white/20">•</span>
+            <span className="text-white/70">AI & Local LLM Integration</span>
+            <span className="text-white/20">•</span>
+            <span className="flex items-center gap-1 text-white/60">
+              <MapPin size={11} className="text-white/80" /> Mumbai, India
+            </span>
+          </div>
+        </motion.div>
+
+        {/* Hero Title */}
+        <motion.h1
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+          className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-bold tracking-tight text-white leading-[1.06] mb-5"
+        >
+          SAGAR{' '}
+          <span className="text-gradient">SINGH.</span>
         </motion.h1>
 
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 1, delay: 0.5 }}
-          className="flex flex-wrap items-center justify-center gap-2 md:gap-3 text-xs md:text-base tracking-[0.25em] text-white/70 uppercase text-center font-light"
+        {/* Subtitle / Professional Summary from Resume */}
+        <motion.p
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+          className="text-base sm:text-lg md:text-xl text-[#999999] max-w-2xl font-normal leading-relaxed mb-4"
         >
-          <span>Senior Software Developer</span>
-          <span className="w-1.5 h-1.5 rounded-full bg-white animate-blink hidden sm:inline-block"></span>
-          <span>FullStack & Crossplatform</span>
-          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-blink hidden sm:inline-block"></span>
-          <span className="text-white/60">AI Agents & Bots</span>
+          Senior Flutter Developer with <strong className="text-white font-medium">5+ years of experience</strong> building cross-platform solutions across defence (L&T, DRDO), enterprise, and healthcare. Specializing in Clean Architecture, BLoC, and <strong className="text-white font-medium">local LLM workflows with Ollama</strong>.
+        </motion.p>
+
+        {/* CTA Button Actions */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.28, ease: [0.16, 1, 0.3, 1] }}
+          className="flex flex-col sm:flex-row items-center gap-3.5 w-full sm:w-auto my-3"
+        >
+          <motion.a 
+            href="#projects" 
+            whileHover={{ scale: 1.04 }}
+            whileTap={{ scale: 0.98 }}
+            className="btn-primary w-full sm:w-auto cursor-pointer"
+          >
+            <span>Explore Systems</span>
+            <ArrowDownRight size={16} />
+          </motion.a>
+
+          <motion.a
+            href="/sagar_resume_11126.pdf"
+            download="Sagar_Singh_Resume.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            whileHover={{ scale: 1.04 }}
+            whileTap={{ scale: 0.98 }}
+            className="btn-secondary w-full sm:w-auto cursor-pointer"
+          >
+            <Download size={15} className="text-white/80" />
+            <span>Download Resume</span>
+          </motion.a>
+        </motion.div>
+
+        {/* Clean, Generous Programmer Showcase & Sudoku Game */}
+        <motion.div
+          initial={{ opacity: 0, y: 25 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.35, ease: [0.16, 1, 0.3, 1] }}
+          className="w-full mt-2"
+        >
+          <HeroProgrammingScene />
+        </motion.div>
+
+        {/* Pure Monochrome Expertise Pills */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.9, delay: 0.45, ease: [0.16, 1, 0.3, 1] }}
+          className="mt-6 pt-4 flex flex-wrap items-center justify-center gap-2 max-w-2xl"
+        >
+          <span className="text-xs font-mono-code text-white/40 uppercase tracking-wider mr-2 flex items-center gap-1.5">
+            <Sparkles size={12} className="text-white/60" />
+            Core Focus:
+          </span>
+          {TECH_PILLS.map((pill, idx) => (
+            <motion.span
+              key={idx}
+              whileHover={{ y: -2, backgroundColor: 'rgba(255, 255, 255, 0.12)' }}
+              transition={{ duration: 0.2 }}
+              className="text-xs font-medium px-3.5 py-1.5 rounded-full bg-white/[0.04] text-white/70 hover:text-white transition-all cursor-default"
+            >
+              {pill}
+            </motion.span>
+          ))}
         </motion.div>
       </div>
 
-      {/* Hero Buttons */}
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8, delay: 0.8 }}
-        className="mt-14 flex flex-col sm:flex-row gap-5 items-center z-10"
-      >
-        <a
-          href="#projects"
-          className="group px-8 py-3.5 border border-white bg-white text-black text-xs uppercase tracking-[0.25em] font-bold hover:bg-transparent hover:text-white transition-all duration-300 flex items-center gap-2 shadow-[0_0_20px_rgba(255,255,255,0.2)] hover:shadow-[0_0_25px_rgba(255,255,255,0.4)]"
-        >
-          <span>View Projects</span>
-          <ArrowDownRight size={16} className="transition-transform group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
-        </a>
-        <a
-          href="/Sagar_resume_28_sept.pdf"
-          download="Sagar_Singh_Resume.pdf"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="group px-8 py-3.5 border border-white/20 bg-black/40 backdrop-blur-sm text-white text-xs uppercase tracking-[0.25em] hover:border-white/60 hover:bg-white/5 transition-all duration-300 flex items-center gap-2"
-        >
-          <span>Resume.pdf</span>
-          <Download size={14} className="text-white/60 group-hover:text-white transition-colors" />
-        </a>
-      </motion.div>
-
-      {/* Corner indicators */}
-      <div className="absolute top-28 left-6 md:left-16 font-dot text-[10px] text-white/30 uppercase tracking-[0.4em] transform -rotate-90 origin-left hidden sm:flex items-center gap-2">
-        <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-        STATUS: DESIGNING
-      </div>
-      <div className="absolute bottom-8 left-6 md:left-12 font-dot text-[10px] text-white/40 tracking-[0.3em] uppercase bg-black/30 px-2 py-1 rounded border border-white/5">
-        VER: {dynamicVersion}
-      </div>
-      {/* <div className="absolute bottom-8 right-6 md:right-12 font-dot text-[10px] text-white/40 tracking-[0.3em] uppercase bg-black/30 px-2 py-1 rounded border border-white/5">
-        BATT: 100%
-      </div> */}
-
-      {/* Scroll indicator */}
-      <a
+      {/* Floating Bottom Indicator */}
+      <motion.a
         href="#about"
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 hidden md:flex flex-col items-center gap-1.5 text-white/30 hover:text-white transition-colors group z-10"
-        aria-label="Scroll to About"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 0.8, duration: 0.8 }}
+        className="absolute bottom-6 left-1/2 -translate-x-1/2 hidden md:flex flex-col items-center gap-1 text-white/40 hover:text-white transition-colors cursor-pointer group"
+        aria-label="Scroll to about section"
       >
-        <span className="font-dot text-[9px] tracking-[0.3em] uppercase">SCROLL</span>
+        <span className="text-[10px] font-mono-code uppercase tracking-widest text-white/40 group-hover:text-white transition-colors">
+          Scroll Down
+        </span>
         <motion.div
           animate={{ y: [0, 5, 0] }}
-          transition={{ repeat: Infinity, duration: 1.5, ease: "easeInOut" }}
+          transition={{ repeat: Infinity, duration: 1.8, ease: "easeInOut" }}
         >
-          <ChevronDown size={14} className="text-white/40 group-hover:text-white transition-colors" />
+          <ChevronDown size={15} />
         </motion.div>
-      </a>
+      </motion.a>
     </section>
   );
 };

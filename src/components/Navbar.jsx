@@ -1,109 +1,136 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X } from 'lucide-react';
+import { Menu, X, ArrowUpRight } from 'lucide-react';
+
+const NAV_LINKS = [
+  { name: 'About', href: '#about' },
+  { name: 'Projects', href: '#projects' },
+  { name: 'Experience', href: '#experience' },
+  { name: 'Contact', href: '#contact' },
+];
 
 const Navbar = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 25);
+    };
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
   return (
-    <motion.nav
-      initial={{ y: -100 }}
-      animate={{ y: 0 }}
-      transition={{ duration: 0.6, ease: "easeOut" }}
-      className="fixed top-0 left-0 w-full z-50 glass border-b border-white/10 px-6 py-4 flex justify-between items-center transition-all"
-    >
-      <a href="#" className="font-dot text-xl tracking-widest font-bold hover:text-white/80 transition-colors flex items-center gap-2">
-        <span className="w-2 h-2 rounded-none bg-white animate-pulse"></span>
-        SAGAR SINGH
-      </a>
-
-      {/* Desktop Navigation Links */}
-      <div className="hidden md:flex space-x-8 text-xs uppercase tracking-[0.25em]">
-        <a href="#about" className="text-white/70 hover:text-white transition-colors relative py-1 group">
-          About
-          <span className="absolute bottom-0 left-0 w-0 h-[1px] bg-white transition-all duration-300 group-hover:w-full"></span>
-        </a>
-        <a href="#projects" className="text-white/70 hover:text-white transition-colors relative py-1 group">
-          Projects
-          <span className="absolute bottom-0 left-0 w-0 h-[1px] bg-white transition-all duration-300 group-hover:w-full"></span>
-        </a>
-        <a href="#experience" className="text-white/70 hover:text-white transition-colors relative py-1 group">
-          Exp
-          <span className="absolute bottom-0 left-0 w-0 h-[1px] bg-white transition-all duration-300 group-hover:w-full"></span>
-        </a>
-        <a href="#contact" className="text-white/70 hover:text-white transition-colors relative py-1 group">
-          Contact
-          <span className="absolute bottom-0 left-0 w-0 h-[1px] bg-white transition-all duration-300 group-hover:w-full"></span>
-        </a>
-      </div>
-
-      {/* Available for hire Pill */}
-      <div className="hidden sm:flex items-center gap-2 text-[10px] uppercase font-dot border border-white/20 px-3.5 py-1.5 rounded-full bg-white/[0.03] backdrop-blur-sm tracking-wider">
-        <span className="relative flex h-2 w-2">
-          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-          <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-        </span>
-        Available for hire
-      </div>
-
-      {/* Mobile Menu Button */}
-      <button 
-        onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-        className="md:hidden p-2 text-white/80 hover:text-white transition-colors"
-        aria-label="Toggle Menu"
+    <header className="fixed top-0 left-0 w-full z-50 flex justify-center px-4 sm:px-6 pt-5 pb-2 pointer-events-none transition-all duration-300">
+      <motion.nav
+        initial={{ y: -30, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+        className={`pointer-events-auto w-full max-w-4xl rounded-full px-5 py-3 flex items-center justify-between transition-all duration-300 ${
+          scrolled
+            ? 'glass-nav shadow-[0_15px_35px_rgba(0,0,0,0.85)]'
+            : 'bg-[#0E0E0E]/80 backdrop-blur-md'
+        }`}
       >
-        {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
-      </button>
+        {/* Brand / Logo in Pure Monochrome */}
+        <a
+          href="#"
+          className="group flex items-center gap-2.5 text-sm font-semibold tracking-tight text-white hover:text-white/80 transition-colors"
+        >
+          <span className="relative flex h-2 w-2">
+            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75"></span>
+            <span className="relative inline-flex rounded-full h-2 w-2 bg-white"></span>
+          </span>
+          <span className="font-semibold text-white group-hover:text-white/80 transition-colors tracking-tight">
+            Sagar Singh
+          </span>
+          <span className="hidden sm:inline-block text-[11px] font-mono-code text-white/40 ml-1">
+            Senior SWE
+          </span>
+        </a>
+
+        {/* Desktop Navigation Links */}
+        <div className="hidden md:flex items-center gap-1 bg-white/[0.04] rounded-full px-1.5 py-1">
+          {NAV_LINKS.map((link) => (
+            <a
+              key={link.name}
+              href={link.href}
+              className="text-[13px] font-medium text-white/60 hover:text-white hover:bg-white/10 px-4 py-1.5 rounded-full transition-all duration-200"
+            >
+              {link.name}
+            </a>
+          ))}
+        </div>
+
+        {/* Right Action / Status Badge */}
+        <div className="hidden sm:flex items-center gap-3">
+          <div className="flex items-center gap-2 text-[11px] font-medium text-white/80 bg-white/[0.06] px-3.5 py-1.5 rounded-full">
+            <span className="w-1.5 h-1.5 rounded-full bg-white" />
+            <span>Available for Hire</span>
+          </div>
+
+          <motion.a
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
+            href="#contact"
+            className="text-xs font-semibold px-4 py-2 rounded-full bg-white text-black hover:bg-white/90 transition-all flex items-center gap-1 shadow-sm cursor-pointer"
+          >
+            <span>Let's Talk</span>
+            <ArrowUpRight size={13} />
+          </motion.a>
+        </div>
+
+        {/* Mobile Hamburger Button */}
+        <button
+          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+          className="md:hidden p-2 text-white/80 hover:text-white transition-colors rounded-full hover:bg-white/5"
+          aria-label="Toggle navigation menu"
+        >
+          {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
+        </button>
+      </motion.nav>
 
       {/* Mobile Drawer */}
       <AnimatePresence>
         {mobileMenuOpen && (
           <motion.div
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            transition={{ duration: 0.2 }}
-            className="absolute top-full left-0 w-full glass border-b border-white/10 p-6 flex flex-col gap-5 md:hidden shadow-2xl"
+            initial={{ opacity: 0, scale: 0.95, y: -10 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.95, y: -10 }}
+            transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+            className="pointer-events-auto absolute top-20 left-4 right-4 max-w-4xl mx-auto glass-nav rounded-2xl p-5 flex flex-col gap-2.5 shadow-2xl md:hidden"
           >
-            <a 
-              href="#about" 
-              onClick={() => setMobileMenuOpen(false)}
-              className="text-xs uppercase tracking-[0.25em] text-white/80 hover:text-white py-1"
-            >
-              About
-            </a>
-            <a 
-              href="#projects" 
-              onClick={() => setMobileMenuOpen(false)}
-              className="text-xs uppercase tracking-[0.25em] text-white/80 hover:text-white py-1"
-            >
-              Projects
-            </a>
-            <a 
-              href="#experience" 
-              onClick={() => setMobileMenuOpen(false)}
-              className="text-xs uppercase tracking-[0.25em] text-white/80 hover:text-white py-1"
-            >
-              Exp
-            </a>
-            <a 
-              href="#contact" 
-              onClick={() => setMobileMenuOpen(false)}
-              className="text-xs uppercase tracking-[0.25em] text-white/80 hover:text-white py-1"
-            >
-              Contact
-            </a>
-            <div className="pt-2 border-t border-white/10 flex items-center gap-2 text-[10px] uppercase font-dot text-white/70">
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-              </span>
-              Available for hire
+            {NAV_LINKS.map((link) => (
+              <a
+                key={link.name}
+                href={link.href}
+                onClick={() => setMobileMenuOpen(false)}
+                className="text-sm font-medium text-white/80 hover:text-white hover:bg-white/5 px-4 py-2.5 rounded-xl transition-colors flex items-center justify-between"
+              >
+                <span>{link.name}</span>
+                <ArrowUpRight size={14} className="text-white/40" />
+              </a>
+            ))}
+
+            <div className="pt-3 mt-1 flex items-center justify-between">
+              <div className="flex items-center gap-2 text-[11px] text-white/70">
+                <span className="w-2 h-2 rounded-full bg-white"></span>
+                Available for opportunities
+              </div>
+
+              <a
+                href="#contact"
+                onClick={() => setMobileMenuOpen(false)}
+                className="text-xs font-semibold px-4 py-2 rounded-full bg-white text-black"
+              >
+                Get in touch
+              </a>
             </div>
           </motion.div>
         )}
       </AnimatePresence>
-    </motion.nav>
+    </header>
   );
 };
 
