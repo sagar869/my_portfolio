@@ -30,6 +30,9 @@ export const metadata = {
     icon: '/favicon.svg',
     shortcut: '/favicon.svg',
   },
+  verification: {
+    google: 'GtIx61Fh46KHZerzkUdry8YchwTgx7EMz-via7t6pHM',
+  },
 };
 
 const jsonLd = {
@@ -72,6 +75,10 @@ export default function RootLayout({ children }) {
     >
       <head>
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+        <meta
+          name="google-site-verification"
+          content="GtIx61Fh46KHZerzkUdry8YchwTgx7EMz-via7t6pHM"
+        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
