@@ -1,3 +1,5 @@
+export const dynamic = 'force-static';
+
 export default function robots() {
   return {
     rules: [
@@ -9,4 +11,3 @@ export default function robots() {
     sitemap: 'https://sagarsingh.dev/sitemap.xml',
   };
 }
-

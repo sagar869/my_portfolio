@@ -1,7 +1,9 @@
 import { selectedWorks } from '../data';
 
+export const dynamic = 'force-static';
+
 export default function sitemap() {
-  const baseUrl = 'https://sagarsingh.dev'; // Replace with your production domain if custom
+  const baseUrl = 'https://sagarsingh.dev';
   const routes = [
     {
       url: baseUrl,
