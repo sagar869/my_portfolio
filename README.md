@@ -1,39 +1,14 @@
-# PORTFOLIO OS 1.0 // Sagar Singh
+# Sagar Singh portfolio
 
-Welcome to the source code of my high-performance, dark-mode terminal OS portfolio. Built natively with React, Vite, and Tailwind CSS.
+A Next.js App Router conversion of `sample.html`. Portfolio copy, contact details, capability states, and project records are in `data.js`; the page is assembled in `components/Portfolio.jsx` from sections in `components/portfolio/`, and scroll interactions are in `lib/portfolio.js`.
 
-## 🚀 Rapid Local Setup
-Follow these steps to clone, setup, and run this portfolio locally on any machine.
+## Run locally
 
-### Prerequisites
-Before you begin, ensure you have **Node.js** installed (v16 or higher is recommended).
-* [Download Node.js](https://nodejs.org/)
-
-### 1. Clone the Repository
-Open your terminal and clone the source code from GitHub:
-```bash
-git clone https://github.com/sagar869/my_portfolio.git
-cd my_portfolio
-```
-
-### 2. Install Dependencies
-Install all required packages including React, Tailwind CSS, Framer Motion, and Lucide React.
 ```bash
 npm install
-```
-
-### 3. Boot Local Development Server
-Launch the Vite hot-reloading environment.
-```bash
 npm run dev
 ```
 
-Your terminal will provide a local network address (usually `http://localhost:5173`). Ctrl+Click or copy that link into your browser to view the live portfolio!
+Open http://localhost:3000. Use `npm run build` and `npm start` for a production build.
 
----
-
-## 🛠️ Technology Stack
-* **Framework:** React + Vite
-* **Styling:** Tailwind CSS
-* **Animations:** Framer Motion
-* **Icons:** Lucide React
+The source HTML references local project screenshots, icons, and a résumé PDF that were not included in this folder. Project detail pages use the supplied cover-image URLs. The project brief opens the visitor's email app with the entered details; it does not send data to a server.
