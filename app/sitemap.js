@@ -3,7 +3,7 @@ import { selectedWorks } from '../data';
 export const dynamic = 'force-static';
 
 export default function sitemap() {
-  const baseUrl = 'https://sagarsingh.dev';
+  const baseUrl = 'https://sagarsinghportfolio.netlify.app';
   const routes = [
     {
       url: baseUrl,
