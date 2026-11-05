@@ -1,6 +1,9 @@
 [build]
-  command = "npm run build"
+  # Start from a clean install and an empty Next.js output folder, so stale
+  # build cache from older production deploys can't break the build.
+  command = "rm -rf .next && npm ci && npm run build"
   publish = ".next"
 
 [build.environment]
   NODE_VERSION = "22"
+  NPM_CONFIG_PRODUCTION = "false"
